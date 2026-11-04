@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veículos | Oficina</title>
+  <link rel="stylesheet" href="/css/clientes.css">
+  <script src="/js/modais.js" defer></script>
+  <script src="/js/carros.js" defer></script>
+  <script src="/js/quilometragem.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="/">Página inicial</a> |
+      <a href="/clientes.html">Clientes</a>
+    </nav>
+
+    <header class="cabecalho-lista"><h1>Veículos</h1><button id="novoCadastro" type="button">Novo veículo</button></header>
+    <p id="avisoPagina" role="status" aria-live="polite"></p>
+
+
+
+    <section>
+      <h2>Veículos cadastrados</h2>
+
+      <form id="formBusca" class="acoes">
+        <label for="busca">Pesquisar por placa</label>
+        <input id="busca" type="search" placeholder="Digite a placa">
+        <button type="submit">Pesquisar</button>
+      </form>
+
+      <p id="statusLista" role="status" aria-live="polite"></p>
+
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Placa</th>
+              <th>Veículo</th>
+              <th>Ano</th>
+              <th>Cliente</th>
+              <th>Quilometragem</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaCarros"></tbody>
+        </table>
+      </div>
+    </section>
+      <dialog id="modalCadastro" aria-labelledby="tituloFormulario">
+      <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
+      <h2 id="tituloFormulario">Cadastrar veículo</h2>
+
+      <form id="formCarro">
+        <label for="Cliente_idCliente">Cliente responsável</label>
+        <select id="Cliente_idCliente" name="Cliente_idCliente" required>
+          <option value="">Carregando clientes...</option>
+        </select>
+
+        <label for="marca">Marca</label>
+        <input id="marca" name="marca" maxlength="20" required>
+
+        <label for="modelo">Modelo</label>
+        <input id="modelo" name="modelo" maxlength="70" required>
+
+        <label for="ano">Ano</label>
+        <input id="ano" name="ano" type="number"
+               min="1900" step="1" required>
+
+        <label for="placa">Placa</label>
+        <input id="placa" name="placa" maxlength="8"
+               placeholder="ABC1234 ou ABC1D23" required>
+
+        <label for="combustivel">Combustível</label>
+        <select id="combustivel" name="combustivel" required>
+          <option value="">Selecione</option>
+          <option value="Gasolina">Gasolina</option>
+          <option value="Etanol">Etanol</option>
+          <option value="Flex">Flex</option>
+          <option value="Diesel">Diesel</option>
+          <option value="GNV">GNV</option>
+          <option value="Eletrico">Elétrico</option>
+          <option value="Hibrido">Híbrido</option>
+          <option value="Outro">Outro</option>
+        </select>
+
+        <label for="quilometragem">Quilometragem atual</label>
+        <input id="quilometragem" name="quilometragem"
+               type="number" min="0" max="2147483647"
+               step="1" required>
+
+        <label for="tipoTrajeto">Tipo de trajeto</label>
+        <select id="tipoTrajeto" name="tipoTrajeto" required>
+          <option value="">Selecione</option>
+          <option value="urbano">Urbano</option>
+          <option value="rodoviario">Rodoviário</option>
+          <option value="misto">Misto</option>
+        </select>
+
+        <label for="frequenciaUsoDiasSemana">
+          Frequência de uso — dias por semana
+        </label>
+        <input id="frequenciaUsoDiasSemana"
+               name="frequenciaUsoDiasSemana"
+               type="number" min="0" max="7" step="1" required>
+
+        <label for="mediaKmMensal">Média de quilômetros por mês</label>
+        <input id="mediaKmMensal" name="mediaKmMensal"
+               type="number" min="0" max="2147483647"
+               step="1" required>
+
+        <div class="acoes">
+          <button id="salvar" type="submit" disabled>Cadastrar</button>
+          <button id="cancelar" type="button" hidden>
+            Cancelar edição
+          </button>
+        </div>
+      </form>
+
+      <p id="mensagem" role="status" aria-live="polite"></p>
+    </dialog>
+    <dialog id="modalDetalhesCarro" aria-labelledby="tituloDetalhesCarro">
+      <button type="button" class="fechar-modal" data-fechar="modalDetalhesCarro" aria-label="Fechar detalhes">×</button>
+      <h2 id="tituloDetalhesCarro">Informações do veículo</h2>
+      <div id="conteudoDetalhesCarro" role="status" aria-live="polite"></div>
+      <button type="button" data-fechar="modalDetalhesCarro">Fechar</button>
+    </dialog>
+    <dialog id="modalQuilometragem" aria-labelledby="tituloQuilometragem">
+      <button type="button" class="fechar-modal" data-fechar="modalQuilometragem" aria-label="Fechar quilometragem">×</button>
+      <h2 id="tituloQuilometragem">Atualizar quilometragem</h2>
+      <p id="veiculoQuilometragem"></p>
+      <p id="ultimaQuilometragem"></p>
+      <form id="formQuilometragem" class="formulario">
+        <label for="novaQuilometragem">Quilometragem atual (km)</label>
+        <input id="novaQuilometragem" type="number" min="0" max="2147483647" step="1" required>
+        <label for="dataLeitura">Data e hora da leitura</label>
+        <input id="dataLeitura" type="datetime-local" required>
+        <div class="acoes"><button type="submit">Salvar leitura</button><button type="button" data-fechar="modalQuilometragem">Cancelar</button></div>
+      </form>
+      <p id="mensagemQuilometragem" role="status" aria-live="polite"></p>
+      <h3>Histórico de quilometragem</h3>
+      <div class="tabela-container"><table><thead><tr><th>Data e hora</th><th>Quilometragem (km)</th></tr></thead><tbody id="historicoQuilometragem"></tbody></table></div>
+    </dialog>
+  </main>
+</body>
+</html>

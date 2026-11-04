@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clientes | Oficina</title>
+  <link rel="stylesheet" href="/css/clientes.css">
+  <script src="/js/modais.js" defer></script>
+  <script src="/js/clientes.js" defer></script>
+</head>
+<body>
+  <main>
+    <a href="/">Página inicial</a>
+    <header class="cabecalho-lista"><h1>Clientes</h1><button id="novoCadastro" type="button">Novo cliente</button></header>
+    <p id="avisoPagina" role="status" aria-live="polite"></p>
+
+
+
+    <section>
+      <h2>Clientes cadastrados</h2>
+
+      <form id="formBusca" class="acoes">
+        <label for="busca">Pesquisar por nome ou CPF</label>
+        <input id="busca" type="search">
+        <button type="submit">Pesquisar</button>
+      </form>
+
+      <p id="statusLista" role="status" aria-live="polite"></p>
+
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>CPF</th>
+              <th>Telefone</th>
+              <th>E-mail</th>
+              <th>Endereço</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaClientes"></tbody>
+        </table>
+      </div>
+    </section>
+      <dialog id="modalCadastro" aria-labelledby="tituloFormulario">
+      <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
+      <h2 id="tituloFormulario">Cadastrar cliente</h2>
+
+      <form id="formCliente">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" maxlength="100" required>
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email"
+               maxlength="100" required>
+
+        <label for="telefone">Telefone com DDD</label>
+        <input id="telefone" name="telefone" type="tel"
+               maxlength="20" required>
+
+        <label for="cpf">CPF</label>
+        <input id="cpf" name="cpf" inputmode="numeric"
+               maxlength="14" required>
+
+        <h3>Endereço</h3>
+        <p>
+          Opcional. Se informar um endereço, preencha logradouro,
+          número, bairro, cidade e UF.
+          Para remover um endereço existente, limpe todos os campos.
+        </p>
+
+        <label for="cep">CEP</label>
+        <input id="cep" name="cep" inputmode="numeric" maxlength="9">
+
+        <label for="logradouro">Logradouro</label>
+        <input id="logradouro" name="logradouro"
+               maxlength="150" autocomplete="address-line1">
+
+        <label for="numero">Número</label>
+        <input id="numero" name="numero" maxlength="10"
+               placeholder="Ex.: 500 ou S/N">
+
+        <label for="complemento">Complemento</label>
+        <input id="complemento" name="complemento" maxlength="100">
+
+        <label for="bairro">Bairro</label>
+        <input id="bairro" name="bairro" maxlength="100">
+
+        <label for="cidade">Cidade</label>
+        <input id="cidade" name="cidade" maxlength="100">
+
+        <label for="uf">UF</label>
+        <input id="uf" name="uf" maxlength="2" placeholder="SC">
+
+        <div class="acoes">
+          <button id="salvar" type="submit">Cadastrar</button>
+          <button id="cancelar" type="button" hidden>
+            Cancelar edição
+          </button>
+        </div>
+      </form>
+
+      <p id="mensagem" role="status" aria-live="polite"></p>
+    </dialog>
+  </main>
+</body>
+</html>

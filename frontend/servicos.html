@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços | Oficina</title>
+  <link rel="stylesheet" href="/css/clientes.css">
+  <script src="/js/modais.js" defer></script>
+  <script src="/js/servicos.js" defer></script>
+</head>
+<body>
+<main>
+  <nav><a href="/">Página inicial</a> | <a href="/manutencoes.html">Manutenções</a></nav>
+  <header class="cabecalho-lista"><h1>Serviços prestados</h1><button id="novoServico" type="button">Novo serviço</button></header>
+  <p id="avisoPagina" role="status" aria-live="polite"></p>
+  <section>
+    <h2>Serviços cadastrados</h2>
+    <form id="formBusca" class="acoes">
+      <label for="busca">Pesquisar pelo nome</label>
+      <input id="busca" type="search" maxlength="100">
+      <button type="submit">Pesquisar</button>
+      <button id="limparBusca" type="button">Limpar</button>
+    </form>
+    <p id="statusLista" role="status" aria-live="polite"></p>
+    <div class="tabela-container">
+      <table>
+        <thead><tr><th>Código</th><th>Nome do serviço</th><th>Descrição</th><th>Ações</th></tr></thead>
+        <tbody id="listaServicos"></tbody>
+      </table>
+    </div>
+  </section>
+  <dialog id="modalServico" aria-labelledby="tituloServico">
+    <button type="button" class="fechar-modal" data-fechar="modalServico" aria-label="Fechar formulário">×</button>
+    <h2 id="tituloServico">Cadastrar serviço</h2>
+    <form id="formServico" class="formulario">
+      <label for="nome">Nome do serviço</label>
+      <input id="nome" name="nome" maxlength="100" placeholder="Ex.: Troca de óleo" required>
+      <label for="descricao">Descrição (opcional)</label>
+      <textarea id="descricao" name="descricao" rows="5" maxlength="5000" placeholder="Descreva o serviço prestado"></textarea>
+      <div class="acoes">
+        <button id="salvarServico" type="submit">Cadastrar</button>
+        <button type="button" data-fechar="modalServico">Cancelar</button>
+      </div>
+    </form>
+    <p id="mensagemServico" role="status" aria-live="polite"></p>
+  </dialog>
+</main>
+</body>
+</html>

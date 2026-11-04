@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f3f4f6;
+  color: #1f2937;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  max-width: 1100px;
+  margin: 20px auto;
+}
+
+section {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: white;
+  border-radius: 10px;
+}
+
+#formCliente {
+  display: grid;
+  gap: 10px;
+  max-width: 550px;
+}
+
+input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  font: inherit;
+}
+
+button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 5px;
+  background: #1d4ed8;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#cancelar {
+  background: #4b5563;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#formBusca input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.tabela-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th,
+td {
+  padding: 12px;
+  border-bottom: 1px solid #d1d5db;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+th {
+  background: #f9fafb;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  section {
+    padding: 16px;
+  }
+
+  table {
+    min-width: 650px;
+  }
+}
+
+#formCarro {
+  display: grid;
+  gap: 10px;
+  max-width: 550px;
+}
+
+select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  background: white;
+  font: inherit;
+}
+
+#placa {
+  text-transform: uppercase;
+}
+
+.formulario {
+  display: grid;
+  gap: 10px;
+  max-width: 650px;
+}
+
+textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  font: inherit;
+  resize: vertical;
+}
+
+#servicosSelecionados {
+  padding-left: 20px;
+}
+
+#servicosSelecionados li {
+  margin-bottom: 10px;
+}
+
+#servicosSelecionados button {
+  margin-left: 10px;
+}
+
+td button {
+  margin: 3px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+/* Listagens e formulários em pop-up */
+.cabecalho-lista { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:20px 0; }
+dialog { border:0; border-radius:12px; padding:28px; width:min(720px, calc(100% - 24px)); max-height:90dvh; overflow-y:auto; color:#1f2937; box-shadow:0 20px 70px #0005; }
+dialog::backdrop { background:rgb(15 23 42 / 60%); }
+body:has(dialog[open]) { overflow:hidden; }
+dialog form { width:100%; max-width:none !important; }
+.fechar-modal { float:right; background:#e5e7eb; color:#1f2937; font-size:24px; padding:4px 12px; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
+#avisoPagina:empty { display:none; }
+@media(max-width:600px) { dialog { padding:18px; } }

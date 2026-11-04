@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico | Oficina</title>
+  <link rel="stylesheet" href="/css/clientes.css">
+  <script src="/js/historico.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="/">Página inicial</a> |
+      <a href="/carros.html">Veículos</a> |
+      <a href="/manutencoes.html">Manutenções</a>
+    </nav>
+
+    <h1>Histórico por veículo</h1>
+
+    <section>
+      <form id="formConsulta" class="formulario">
+        <label for="veiculo">Selecione o veículo</label>
+        <select id="veiculo" required>
+          <option value="">Carregando...</option>
+        </select>
+
+        <label>
+          <input id="somenteFinalizadas" type="checkbox" checked>
+          Mostrar somente manutenções finalizadas
+        </label>
+
+        <button id="consultar" type="submit" disabled>
+          Consultar histórico
+        </button>
+      </form>
+
+      <p id="mensagem" role="status" aria-live="polite"></p>
+
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Data prevista/conclusão</th>
+              <th>Quilometragem</th>
+              <th>Status</th>
+              <th>Mão de obra</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaHistorico"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="detalhes" hidden>
+      <h2>Detalhes do atendimento</h2>
+      <div id="conteudoDetalhes"></div>
+    </section>
+  </main>
+</body>
+</html>
