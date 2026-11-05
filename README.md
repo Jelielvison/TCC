@@ -230,3 +230,4 @@ Sinta-se livre para utilizar como referência, respeitando os créditos do autor
 
 ## Verificação
 A rota GET /api/status verifica a conexão com o banco.
+
