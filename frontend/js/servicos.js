@@ -1,4 +1,6 @@
 const el = (id) => document.getElementById(id);
+const camposIntervalos = ["intervaloKmCidade", "intervaloKmRural", "intervaloKmRodovia", "intervaloMeses"];
+const numeroIntervalo = v => v == null || Number(v) <= 0 ? "Pendente" : Number(v).toLocaleString("pt-BR");
 const form = el("formServico");
 let idEmEdicao = null;
 let salvando = false;
@@ -25,6 +27,8 @@ function abrirFormulario(servico = null) {
   idEmEdicao = servico?.idServico ?? null;
   el("nome").value = servico?.nome ?? "";
   el("descricao").value = servico?.descricao ?? "";
+  for (const campo of camposIntervalos) el(campo).value = servico?.[campo] ?? "";
+  el("fonteIntervalos").value = servico?.fonteIntervalos ?? "";
   el("tituloServico").textContent = servico ? "Editar serviço" : "Cadastrar serviço";
   el("salvarServico").textContent = servico ? "Salvar alterações" : "Cadastrar";
   el("mensagemServico").textContent = "";
@@ -44,7 +48,7 @@ async function carregarServicos() {
       : "Nenhum serviço encontrado. Clique em Novo serviço para cadastrar.";
     for (const servico of servicos) {
       const linha = document.createElement("tr");
-      for (const valor of [servico.idServico, servico.nome, servico.descricao || "Não informada"]) {
+      for (const valor of [servico.idServico, servico.nome, servico.descricao || "Não informada", ...camposIntervalos.map(c => numeroIntervalo(servico[c]))]) {
         const celula = document.createElement("td");
         celula.textContent = valor;
         celula.style.whiteSpace = "pre-wrap";
@@ -70,6 +74,8 @@ form.addEventListener("submit", async (evento) => {
   evento.preventDefault();
   if (salvando) return;
   const dados = { nome: el("nome").value.trim(), descricao: el("descricao").value.trim() };
+  for (const campo of camposIntervalos) dados[campo] = Number(el(campo).value);
+  dados.fonteIntervalos = el("fonteIntervalos").value.trim();
   if (!dados.nome) {
     el("mensagemServico").textContent = "Informe o nome do serviço.";
     el("nome").focus();

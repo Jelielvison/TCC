@@ -68,8 +68,8 @@ function validar(body) {
     }
   }
 
-  if (!["urbano", "rodoviario", "misto"].includes(dados.tipoTrajeto)) {
-    return { erro: "O trajeto deve ser urbano, rodoviario ou misto." };
+  if (!["urbano", "rural", "rodoviario"].includes(dados.tipoTrajeto)) {
+    return { erro: "Selecione o uso predominante: cidade, rural (estrada de chão) ou rodovia (BR)." };
   }
 
   if (

@@ -1,25 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestão de Manutenção Automotiva</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/app.js" defer></script>
-</head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel | JM Moura</title><link rel="stylesheet" href="/css/dashboard.css"><script src="/js/dashboard.js" defer></script></head>
 <body>
-  <main>
-    <h1>Gestão de Manutenção Automotiva</h1>
-    <p>Verificação inicial do sistema.</p>
-
-    <p id="status" role="status">Aguardando verificação...</p>
-    <button id="verificar" type="button">Verificar conexão</button>
-
-    <p><a href="/clientes.html">Gerenciar clientes</a></p>
-    <p><a href="/carros.html">Gerenciar veículos</a></p>
-    <p><a href="/manutencoes.html">Gerenciar manutenções</a></p>
-    <p><a href="/historico.html">Consultar histórico</a></p>
-    <p><a href="/servicos.html">Gerenciar serviços</a></p>
-  </main>
-</body>
-</html>
+<header class="topo"><div class="marca"><span class="simbolo" aria-hidden="true">JM</span><div><strong>JM Moura</strong><span>Mecânica Automotiva</span></div></div><nav aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões e atrasadas</a><a href="/notificacoes.html">Notificações</a></nav></header>
+<main>
+<div class="cabecalho"><div><p class="legenda">VISÃO GERAL DA OFICINA</p><h1>Painel de acompanhamento</h1><p id="atualizacao">Carregando indicadores...</p></div><button id="atualizar" type="button">Atualizar painel</button></div>
+<p id="mensagem" role="status" aria-live="polite"></p>
+<section aria-labelledby="cadastrosTitulo"><h2 id="cadastrosTitulo">Cadastros</h2><div class="grade tres">
+<a class="card" href="/clientes.html"><span>Clientes</span><strong id="clientes">—</strong><small>Consultar cadastros →</small></a>
+<a class="card" href="/carros.html"><span>Veículos</span><strong id="veiculos">—</strong><small>Consultar veículos →</small></a>
+<a class="card" href="/servicos.html"><span>Serviços prestados</span><strong id="servicos">—</strong><small>Configurar serviços →</small></a>
+</div></section>
+<section aria-labelledby="trabalhosTitulo"><h2 id="trabalhosTitulo">Trabalhos da oficina</h2><div class="grade tres">
+<a class="card" href="/manutencoes.html"><span>Esperando iniciar</span><strong id="esperando">—</strong><small>Atendimentos registrados</small></a>
+<a class="card" href="/manutencoes.html"><span>Em andamento</span><strong id="andamento">—</strong><small>Trabalhos em execução</small></a>
+<a class="card" href="/manutencoes.html"><span>Finalizados</span><strong id="finalizados">—</strong><small>Total do histórico</small></a>
+</div></section>
+<section aria-labelledby="previsoesTitulo"><h2 id="previsoesTitulo">Acompanhamento preventivo <span class="nota">Contagem por serviço</span></h2><div class="grade quatro">
+<a class="card atencao" href="/previsoes.html?situacao=atrasada"><span>Atrasadas</span><strong id="atrasadas">—</strong><small>Prazo ou leitura ultrapassados</small></a>
+<a class="card aviso" href="/previsoes.html?situacao=limite"><span>No limite</span><strong id="noLimite">—</strong><small>Vencimento hoje ou km atingidos</small></a>
+<a class="card" href="/previsoes.html?situacao=proxima"><span>Próximas revisões</span><strong id="proximas">—</strong><small>Previsão nos próximos 30 dias</small></a>
+<a class="card" href="/previsoes.html?situacao=confirmar_quilometragem"><span>Confirmar quilometragem</span><strong id="confirmarKm">—</strong><small>Projeção precisa de nova leitura</small></a>
+</div><p id="dadosPendentes" class="nota"></p></section>
+<section aria-labelledby="contatosTitulo"><h2 id="contatosTitulo">Contato com clientes</h2><div class="grade duas">
+<a class="card" href="/notificacoes.html"><span>Notificações pendentes</span><strong id="pendentes">—</strong><small>Consultar mensagens e contatos →</small></a>
+<a class="card" href="/notificacoes.html"><span>Contatos registrados</span><strong id="contatos">—</strong><small>Total do histórico de contatos</small></a>
+</div></section>
+<section class="painel" aria-labelledby="prioridadesTitulo"><div class="linha"><h2 id="prioridadesTitulo">Serviços para acompanhar</h2><a href="/previsoes.html">Ver todas as previsões →</a></div><p class="nota">Atrasadas primeiro, depois serviços no limite, leituras a confirmar e próximas revisões.</p><div class="tabela"><table><thead><tr><th>Veículo</th><th>Cliente</th><th>Serviço</th><th>Situação</th><th>Data prevista</th><th>Atraso registrado</th></tr></thead><tbody id="prioridades"></tbody></table></div><p id="resumoPrioridades" role="status"></p></section>
+</main><footer>JM Moura Mecânica Automotiva · Gestão de manutenção preventiva</footer></body></html>

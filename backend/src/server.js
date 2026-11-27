@@ -12,6 +12,15 @@ const port = Number(process.env.PORT || 3000);
 
 app.use(express.json());
 
+const dashboardRoutes = require("./routes/dashboardRoutes");
+app.use("/api/dashboard", dashboardRoutes);
+
+const notificacaoRoutes = require("./routes/notificacaoRoutes");
+app.use("/api/notificacoes", notificacaoRoutes);
+
+const previsaoRoutes = require("./routes/previsaoRoutes");
+app.use("/api/previsoes", previsaoRoutes);
+
 const clienteRoutes = require("./routes/clienteRoutes");
 app.use("/api/clientes", clienteRoutes);
 

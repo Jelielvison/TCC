@@ -142,6 +142,10 @@ function iniciarEdicao(carro) {
   mensagem.textContent = "";
 
   modalCadastro.abrir();
+  if (!["urbano", "rural", "rodoviario"].includes(carro.tipoTrajeto)) {
+    formulario.elements.tipoTrajeto.value = "";
+    mensagem.textContent = "Selecione cidade, rural ou rodovia como uso predominante deste veículo.";
+  }
   selectCliente.focus();
   formulario.scrollIntoView({
     behavior: "smooth",
@@ -303,7 +307,7 @@ async function abrirDetalhesCarro(id) {
       ? "Não informado"
       : Number(valor).toLocaleString("pt-BR");
     const trajetos = {
-      urbano: "Urbano", rodoviario: "Rodoviário", misto: "Misto"
+      urbano: "Cidade", rural: "Rural / estrada de chão", rodoviario: "Rodovia / BR", misto: "Misto — definir uso predominante"
     };
     const combustiveis = { Eletrico: "Elétrico", Hibrido: "Híbrido" };
     const campos = [

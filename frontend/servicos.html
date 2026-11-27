@@ -24,7 +24,7 @@
     <p id="statusLista" role="status" aria-live="polite"></p>
     <div class="tabela-container">
       <table>
-        <thead><tr><th>Código</th><th>Nome do serviço</th><th>Descrição</th><th>Ações</th></tr></thead>
+        <thead><tr><th>Código</th><th>Nome do serviço</th><th>Descrição</th><th>Cidade (km)</th><th>Rural (km)</th><th>Rodovia (km)</th><th>Prazo (meses)</th><th>Ações</th></tr></thead>
         <tbody id="listaServicos"></tbody>
       </table>
     </div>
@@ -37,6 +37,13 @@
       <input id="nome" name="nome" maxlength="100" placeholder="Ex.: Troca de óleo" required>
       <label for="descricao">Descrição (opcional)</label>
       <textarea id="descricao" name="descricao" rows="5" maxlength="5000" placeholder="Descreva o serviço prestado"></textarea>
+      <h3>Intervalos para realização do serviço</h3>
+      <p>Informe valores aplicáveis ao veículo atendido. O prazo em meses é igual para todos os usos.</p>
+      <label for="intervaloKmCidade">Cidade — intervalo em km</label><input id="intervaloKmCidade" name="intervaloKmCidade" type="number" min="1" max="10000000" step="1" required>
+      <label for="intervaloKmRural">Rural / estrada de chão — intervalo em km</label><input id="intervaloKmRural" name="intervaloKmRural" type="number" min="1" max="10000000" step="1" required>
+      <label for="intervaloKmRodovia">Rodovia / BR — intervalo em km</label><input id="intervaloKmRodovia" name="intervaloKmRodovia" type="number" min="1" max="10000000" step="1" required>
+      <label for="intervaloMeses">Prazo comum em meses</label><input id="intervaloMeses" name="intervaloMeses" type="number" min="1" max="1200" step="1" required>
+      <label for="fonteIntervalos">Fonte dos intervalos (opcional)</label><input id="fonteIntervalos" maxlength="255" placeholder="Ex.: referência técnica utilizada pela oficina">
       <div class="acoes">
         <button id="salvarServico" type="submit">Cadastrar</button>
         <button type="button" data-fechar="modalServico">Cancelar</button>
