@@ -1,3 +1,5 @@
+const { criarExclusao } = require("../services/exclusaoService");
+const excluir = criarExclusao("clientes");
 const pool = require("../config/database");
 
 function validarCliente(body) {
@@ -338,4 +340,4 @@ async function editar(req, res) {
   }
 }
 
-module.exports = { cadastrar, listar, buscarPorId, editar };
+module.exports = { excluir, cadastrar, listar, buscarPorId, editar };

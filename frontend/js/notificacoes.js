@@ -22,10 +22,11 @@ function abrir(n){
   el("textoMensagem").readOnly=!pendente;el("observacaoContato").readOnly=!pendente;
   el("registrarContato").hidden=!pendente;el("rotuloConfirmacao").hidden=!pendente;
   const dados=el("dadosContato");dados.replaceChildren();
-  const informacoes=[`Cliente: ${n.nomeCliente}`,`Veículo: ${n.placa} — ${n.modelo}`,`Serviço: ${n.nomeServico}`,`Telefone: ${n.telefone||"Não informado"}`,`E-mail: ${n.email||"Não informado"}`,`Motivo: ${tipos[n.tipo]||n.tipo}`,`Situação: ${statusNomes[n.status]||n.status}`,`Gerada em: ${dataHora(n.dataGeracao)}`];
+  const informacoes=[`Cliente: ${n.nomeCliente}`,`Veículo: ${n.placa} — ${n.modelo}`,`Serviços: ${n.nomeServico}`,`Telefone: ${n.telefone||"Não informado"}`,`E-mail: ${n.email||"Não informado"}`,`Motivo: ${n.motivos||tipos[n.tipo]||n.tipo}`,`Situação: ${statusNomes[n.status]||n.status}`,`Gerada em: ${dataHora(n.dataGeracao)}`];
   if(n.dataContato)informacoes.push(`Contato registrado em: ${dataHora(n.dataContato)}`);
   if(n.dataEncerramento)informacoes.push(`Encerrada em: ${dataHora(n.dataEncerramento)}`);
-  const snapshot=n.dadosCalculo;
+  if(n.servicos) for(const s of n.servicos) informacoes.push(`${s.nomeServico}: ${tipos[s.tipo]||s.tipo}. ${s.dadosCalculo?.motivoNotificacao||s.dadosCalculo?.motivo||""}`);
+  const snapshot=n.servicos ? null : n.dadosCalculo;
   if(snapshot){informacoes.push(`Uso considerado: ${snapshot.tipoUsoConsiderado||"—"}`);informacoes.push(`Justificativa: ${snapshot.motivoNotificacao||snapshot.motivo||"—"}`);}
   for(const texto of informacoes){const p=document.createElement("p");p.textContent=texto;dados.appendChild(p);}
   bloquear(false);modal.abrir();
@@ -37,7 +38,7 @@ async function carregar(){
   el("mensagemPagina").textContent=`${linhas.length} notificação(ões) encontrada(s).`;
   for(const n of linhas){
     const tr=document.createElement("tr");
-    for(const valor of [n.nomeCliente,`${n.placa} — ${n.modelo}`,n.nomeServico,tipos[n.tipo]||n.tipo,statusNomes[n.status]||n.status,dataHora(n.dataContato)]){const td=document.createElement("td");td.textContent=valor;tr.appendChild(td);}
+    for(const valor of [n.nomeCliente,`${n.placa} — ${n.modelo}`,n.nomeServico,n.motivos||tipos[n.tipo]||n.tipo,statusNomes[n.status]||n.status,dataHora(n.dataContato)]){const td=document.createElement("td");td.textContent=valor;tr.appendChild(td);}
     const td=document.createElement("td"),b=document.createElement("button");b.type="button";b.textContent=n.status==="pendente"?"Mensagem / contato":"Detalhes";b.disabled=ocupada;b.addEventListener("click",()=>abrir(n));td.appendChild(b);tr.appendChild(td);el("listaNotificacoes").appendChild(tr);
   }
 }
@@ -55,11 +56,11 @@ el("copiar").addEventListener("click",async()=>{
 });
 el("formContato").addEventListener("submit",async e=>{
   e.preventDefault();if(ocupada||!selecionada||selecionada.status!=="pendente")return;
-  const corpo={mensagem:el("textoMensagem").value.trim(),observacao:el("observacaoContato").value.trim()};
+  const corpo={idsNotificacoes:selecionada.idsNotificacoes, mensagem:el("textoMensagem").value.trim(),observacao:el("observacaoContato").value.trim()};
   if(!corpo.mensagem){el("mensagemContato").textContent="Informe a mensagem utilizada no contato.";return;}
   bloquear(true);el("mensagemContato").textContent="Registrando...";
   try{
-    await api(`/api/notificacoes/${selecionada.idNotificacao}/contato`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo)});
+    await api(selecionada.idsNotificacoes ? "/api/notificacoes/contato-grupo" : `/api/notificacoes/${selecionada.idNotificacao}/contato`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo)});
     modal.fechar();selecionada=null;await carregar();el("mensagemPagina").textContent+=" Contato registrado com sucesso.";
   }catch(error){el("mensagemContato").textContent=error.message;}
   finally{bloquear(false);}

@@ -8,6 +8,8 @@ const nomesStatus = {
 
 let consultaAtual = 0;
 let detalheAtual = 0;
+const modalDetalhes = configurarModal("detalhes", () => false);
+elemento("detalhes").addEventListener("close", () => { detalheAtual++; });
 
 function moeda(valor) {
   return Number(valor).toLocaleString("pt-BR", {
@@ -42,16 +44,16 @@ function adicionarParagrafo(destino, texto) {
 
 function limparDetalhes() {
   detalheAtual++;
-  elemento("detalhes").hidden = true;
+  modalDetalhes.fechar();
   elemento("conteudoDetalhes").replaceChildren();
 }
 
 async function mostrarDetalhes(id) {
   const numero = ++detalheAtual;
-  const painel = elemento("detalhes");
   const conteudo = elemento("conteudoDetalhes");
 
-  painel.hidden = false;
+  elemento("tituloDetalhes").textContent = `Detalhes do atendimento #${id}`;
+  modalDetalhes.abrir();
   conteudo.textContent = "Carregando detalhes...";
 
   try {
@@ -128,10 +130,7 @@ async function mostrarDetalhes(id) {
       `Total de mão de obra: ${moeda(totalCentavos / 100)}`
     );
 
-    painel.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+
   } catch (error) {
     if (numero === detalheAtual) {
       conteudo.textContent = error.message;

@@ -7,4 +7,6 @@ router.post("/", controller.cadastrar);
 router.get("/", controller.listar);
 router.put("/:id", controller.editar);
 
+router.delete("/:id", controller.excluir);
+
 module.exports = router;

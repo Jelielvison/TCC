@@ -1,3 +1,5 @@
+const { criarExclusao } = require("../services/exclusaoService");
+const excluir = criarExclusao("carros");
 const pool = require("../config/database");
 
 function obterId(valor) {
@@ -435,7 +437,7 @@ async function historicoQuilometragem(req, res) {
   }
 }
 
-module.exports = {
+module.exports = { excluir,
   cadastrar,
   listar,
   buscarPorId,

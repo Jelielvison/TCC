@@ -1,3 +1,4 @@
+const {agruparPendencias,validarIds} = require("../services/agrupamentoNotificacaoService");
 const pool = require("../config/database");
 const service = require("../services/notificacaoService");
 function tratar(error, res) {
@@ -16,14 +17,14 @@ async function listar(req, res) {
   try {
     const [linhas] = await pool.execute(`SELECT n.idNotificacao, n.dataGeracao, n.status, n.dataContato,
       n.mensagem, n.tipo, n.dadosCalculo, n.observacaoContato, n.dataEncerramento,
-      ca.placa, ca.modelo, cl.nome AS nomeCliente, cl.telefone, cl.email, s.nome AS nomeServico
+      n.Carro_idCarro AS idCarro, n.Cliente_idCliente AS idCliente, ca.placa, ca.modelo, cl.nome AS nomeCliente, cl.telefone, cl.email, s.nome AS nomeServico
       FROM Notificacao n INNER JOIN Carro ca ON ca.idCarro = n.Carro_idCarro
       INNER JOIN Cliente cl ON cl.idCliente = n.Cliente_idCliente
       INNER JOIN Servico s ON s.idServico = n.Servico_idServico
       WHERE n.Manutencao_Servico_idManutencaoServico IS NOT NULL ${status === "todas" ? "" : "AND n.status = ?"}
       ORDER BY CASE n.tipo WHEN 'atrasada' THEN 1 WHEN 'limite' THEN 2 WHEN 'confirmar' THEN 3 ELSE 4 END,
         n.dataGeracao DESC, n.idNotificacao DESC`, status === "todas" ? [] : [status]);
-    return res.json(linhas.map(l => ({ ...l, dadosCalculo: typeof l.dadosCalculo === "string" ? JSON.parse(l.dadosCalculo) : l.dadosCalculo })));
+    return res.json(agruparPendencias(linhas.map(l => ({ ...l, dadosCalculo: typeof l.dadosCalculo === "string" ? JSON.parse(l.dadosCalculo) : l.dadosCalculo }))));
   } catch (error) { return tratar(error, res); }
 }
 async function contato(req, res) {
@@ -35,4 +36,14 @@ async function contato(req, res) {
   }
   try { return res.json(await service.registrarContato(id, mensagem, observacao)); } catch (error) { return tratar(error, res); }
 }
-module.exports = { listar, sincronizar, contato };
+async function contatoGrupo(req,res) {
+  const body=req.body||{};
+  const mensagem=typeof body.mensagem === 'string' ? body.mensagem.trim() : '';
+  const observacao=typeof body.observacao === 'string' ? body.observacao.trim() : '';
+  if(!mensagem || mensagem.length>5000 || observacao.length>1000) return res.status(400).json({mensagem:'Informe mensagem de até 5.000 caracteres e observação de até 1.000.'});
+  try {
+    const ids=validarIds(body.idsNotificacoes);
+    return res.json(await service.registrarContatoGrupo(ids,mensagem,observacao));
+  }catch(error){return tratar(error,res);}
+}
+module.exports = { listar, sincronizar, contato, contatoGrupo };

@@ -62,6 +62,14 @@ async function carregarServicos() {
       editar.setAttribute("aria-label", `Editar serviço ${servico.nome}`);
       editar.addEventListener("click", () => abrirFormulario(servico));
       acoes.appendChild(editar);
+      const excluir = document.createElement("button");
+      excluir.type = "button";
+      excluir.textContent = "Excluir";
+      excluir.style.backgroundColor = "#b91c1c";
+      excluir.disabled = salvando;
+      excluir.setAttribute("aria-label", "Excluir " + servico.nome);
+      excluir.addEventListener("click", () => excluirRegistro(servico.idServico, servico.nome));
+      acoes.appendChild(excluir);
       linha.appendChild(acoes);
       lista.appendChild(linha);
     }
@@ -113,3 +121,24 @@ el("limparBusca").addEventListener("click", () => {
   carregarServicos();
 });
 carregarServicos();
+
+async function excluirRegistro(id, identificacao) {
+  if (salvando) return;
+  const confirmou = window.confirm(`Excluir ${identificacao}?
+
+A exclusão será bloqueada se o serviço estiver vinculado a manutenções, planos ou notificações.
+
+Esta operação não pode ser desfeita.`);
+  if (!confirmou) return;
+  definirSalvando(true);
+  document.getElementById("avisoPagina").textContent = "Excluindo...";
+  try {
+    const resultado = await requisicao(`/api/servicos/${id}`, { method: "DELETE" });
+    await carregarServicos();
+    document.getElementById("avisoPagina").textContent = resultado.mensagem;
+  } catch (error) {
+    document.getElementById("avisoPagina").textContent = error.message;
+  } finally {
+    definirSalvando(false);
+  }
+}

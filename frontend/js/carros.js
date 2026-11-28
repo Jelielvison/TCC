@@ -206,6 +206,14 @@ async function carregarCarros() {
       quilometragem.disabled = salvando;
       quilometragem.addEventListener("click", () => abrirQuilometragem(carro.idCarro));
       acoes.append(detalhes, editar, quilometragem);
+      const excluir = document.createElement("button");
+      excluir.type = "button";
+      excluir.textContent = "Excluir";
+      excluir.style.backgroundColor = "#b91c1c";
+      excluir.disabled = salvando;
+      excluir.setAttribute("aria-label", "Excluir " + carro.placa);
+      excluir.addEventListener("click", () => excluirRegistro(carro.idCarro, carro.placa));
+      acoes.appendChild(excluir);
       linha.appendChild(acoes);
       lista.appendChild(linha);
     }
@@ -342,5 +350,26 @@ async function abrirDetalhesCarro(id) {
     if (consulta === consultaDetalhesCarro) {
       conteudo.textContent = error.message;
     }
+  }
+}
+
+async function excluirRegistro(id, identificacao) {
+  if (salvando) return;
+  const confirmou = window.confirm(`Excluir ${identificacao}?
+
+As leituras de quilometragem desse veículo também serão removidas. A exclusão será bloqueada se houver manutenções, planos ou notificações vinculados.
+
+Esta operação não pode ser desfeita.`);
+  if (!confirmou) return;
+  definirSalvando(true);
+  document.getElementById("avisoPagina").textContent = "Excluindo...";
+  try {
+    const resultado = await requisicao(`/api/carros/${id}`, { method: "DELETE" });
+    await carregarCarros();
+    document.getElementById("avisoPagina").textContent = resultado.mensagem;
+  } catch (error) {
+    document.getElementById("avisoPagina").textContent = error.message;
+  } finally {
+    definirSalvando(false);
   }
 }

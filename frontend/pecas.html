@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Peças | Oficina</title><link rel="stylesheet" href="/css/dashboard.css"><script src="/js/modais.js" defer></script><script src="/js/pecas.js" defer></script><link rel="stylesheet" href="/css/navbar.css?v=20261128">
+<link rel="stylesheet" href="/css/interface.css?v=20261128">
+</head><body class="pagina-interna">
+<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões</a><a href="/notificacoes.html">Notificações</a><a href="/pecas.html" aria-current="page">Peças</a></nav></div></header>
+<main>
+
+<p class="pagina-legenda">GESTÃO DA OFICINA</p>
+<header class="cabecalho-lista"><h1>Peças</h1><div class="oficina-acoes-pecas"><button id="novaPeca" type="button">Nova peça</button><a class="oficina-botao-fornecedores" href="/fornecedores.html">Fornecedores</a></div></header>
+<p>Cadastre os nomes das peças utilizadas pela oficina. Fornecedor e valores são informados em cada manutenção.</p><p id="aviso" role="status" aria-live="polite"></p>
+<section class="painel-cadastro" aria-label="Consulta de cadastros"><form id="formBusca" class="acoes"><label for="busca">Nome da peça</label><input id="busca" maxlength="100"><button>Pesquisar</button></form>
+<div class="tabela-container"><table><thead><tr><th>Peça</th><th>Ações</th></tr></thead><tbody id="listaPecas"></tbody></table></div>
+</section>
+<dialog id="modalPeca" aria-labelledby="tituloPeca"><button class="fechar-modal" type="button" data-fechar="modalPeca" aria-label="Fechar">×</button><h2 id="tituloPeca">Cadastrar peça</h2><form id="formPeca" class="formulario">
+<label for="nome">Nome</label><input id="nome" maxlength="100" required>
+<p>Os valores são registrados nas manutenções.</p>
+<div class="acoes"><button type="submit">Salvar</button><button type="button" data-fechar="modalPeca">Cancelar</button></div><p id="mensagemPeca" role="status" aria-live="polite"></p></form></dialog>
+</main></body></html>

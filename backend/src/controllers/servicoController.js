@@ -1,3 +1,5 @@
+const { criarExclusao } = require("../services/exclusaoService");
+const excluir = criarExclusao("servicos");
 const pool = require("../config/database");
 const camposKm = ["intervaloKmCidade", "intervaloKmRural", "intervaloKmRodovia"];
 function inteiroPositivo(valor, maximo) {
@@ -54,4 +56,4 @@ async function editar(req, res) {
     return res.json({ mensagem: "Serviço atualizado. As próximas consultas usarão os novos intervalos." });
   } catch (error) { return tratarErro(error, res); }
 }
-module.exports = { cadastrar, listar, editar };
+module.exports = { excluir, cadastrar, listar, editar };

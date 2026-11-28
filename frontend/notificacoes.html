@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notificações | Oficina</title><link rel="stylesheet" href="/css/clientes.css">
-<script src="/js/modais.js" defer></script><script src="/js/notificacoes.js" defer></script></head>
-<body><main>
-<nav><a href="/">Página inicial</a> | <a href="/previsoes.html">Próximas manutenções e atrasadas</a> | <a href="/carros.html">Veículos</a></nav>
+<title>Notificações | Oficina</title><link rel="stylesheet" href="/css/dashboard.css">
+<script src="/js/modais.js" defer></script><script src="/js/notificacoes.js?v=agrupadas-20261128" defer></script><link rel="stylesheet" href="/css/navbar.css?v=20261128">
+<link rel="stylesheet" href="/css/interface.css?v=20261128">
+</head>
+<body class="pagina-interna">
+<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões</a><a href="/notificacoes.html" aria-current="page">Notificações</a><a href="/pecas.html">Peças</a></nav></div></header>
+<main>
+
+<p class="pagina-legenda">GESTÃO DA OFICINA</p>
 <h1>Notificações e contatos</h1>
-<p>Os alertas são atualizados ao abrir esta página ou clicar em Atualizar alertas. Copiar uma mensagem não registra o contato.</p>
-<section><h2>Alertas por serviço</h2>
+<p>Os alertas são atualizados ao abrir esta página ou clicar em Atualizar alertas. As pendências do mesmo cliente e veículo aparecem em uma única notificação. Registrar o contato atende a todos os serviços incluídos na mensagem. Copiar uma mensagem não registra o contato.</p>
+<section><h2>Pendências por veículo</h2>
 <form id="formFiltro" class="acoes"><label for="statusFiltro">Situação</label><select id="statusFiltro"><option value="pendente">Pendentes</option><option value="contatado">Contato realizado</option><option value="encerrada">Encerradas</option><option value="todas">Todas</option></select><button type="submit">Consultar</button><button type="button" id="sincronizar">Atualizar alertas</button></form>
 <p id="mensagemPagina" role="status" aria-live="polite"></p>
-<div class="tabela-container"><table><thead><tr><th>Cliente</th><th>Veículo</th><th>Serviço</th><th>Motivo</th><th>Situação</th><th>Contato realizado em</th><th>Ações</th></tr></thead><tbody id="listaNotificacoes"></tbody></table></div>
+<div class="tabela-container"><table><thead><tr><th>Cliente</th><th>Veículo</th><th>Serviços</th><th>Motivo</th><th>Situação</th><th>Contato realizado em</th><th>Ações</th></tr></thead><tbody id="listaNotificacoes"></tbody></table></div>
 </section>
 <dialog id="modalContato" aria-labelledby="tituloContato"><button type="button" class="fechar-modal" data-fechar="modalContato" aria-label="Fechar contato">×</button><h2 id="tituloContato">Mensagem e registro de contato</h2><div id="dadosContato"></div>
 <form id="formContato" class="formulario">

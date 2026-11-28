@@ -14,7 +14,7 @@ async function consultar(req,res){
       COALESCE(SUM(status = 'em_andamento'),0) AS andamento,
       COALESCE(SUM(status = 'finalizado'),0) AS finalizados FROM Manutencao`);
     const [notificacoes]=await conexao.query(`SELECT
-      COALESCE(SUM(status = 'pendente'),0) AS pendentes,
+      COUNT(DISTINCT CASE WHEN status = 'pendente' THEN CONCAT(Cliente_idCliente, ':', Carro_idCarro) END) AS pendentes,
       COALESCE(SUM(status = 'contatado'),0) AS contatos
       FROM Notificacao WHERE Manutencao_Servico_idManutencaoServico IS NOT NULL`);
     const previsoes=await consultarPrevisoes(conexao);

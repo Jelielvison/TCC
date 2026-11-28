@@ -1,3 +1,6 @@
+const {validarPecas, salvarPecas} = require("../services/pecasManutencaoService");
+const { criarExclusao } = require("../services/exclusaoService");
+const excluir = criarExclusao("manutencoes");
 const pool = require("../config/database");
 
 function idValido(valor) {
@@ -96,7 +99,7 @@ async function cadastrar(req, res) {
 
       ids.add(id);
 
-      return { idServico: id, valorMaoObra: String(valor) };
+      return { idServico: id, valorMaoObra: String(valor), pecas: validarPecas(servico.pecas) };
     });
 
     const observacoes = typeof body.observacoes === "string"
@@ -148,7 +151,7 @@ async function cadastrar(req, res) {
     );
 
     for (const servico of servicos) {
-      await conexao.execute(
+      const [novoServico] = await conexao.execute(
         `INSERT INTO Manutencao_Servico
          (Manutencao_idManutencao, Servico_idServico, valorMaoObra)
          VALUES (?, ?, ?)`,
@@ -158,6 +161,7 @@ async function cadastrar(req, res) {
           servico.valorMaoObra
         ]
       );
+      await salvarPecas(conexao, novoServico.insertId, servico.pecas || []);
     }
 
     await conexao.commit();
@@ -198,7 +202,11 @@ async function listar(req, res) {
            SELECT COALESCE(SUM(ms.valorMaoObra), 0)
            FROM Manutencao_Servico ms
            WHERE ms.Manutencao_idManutencao = m.idManutencao
-         ) AS totalMaoObra
+         ) AS totalMaoObra,
+         (SELECT COALESCE(SUM(ROUND(mp.quantidade * mp.valorUnitario, 2)), 0)
+          FROM Manutencao_Peca mp JOIN Manutencao_Servico ms
+          ON ms.idManutencaoServico = mp.Manutencao_Servico_idManutencaoServico
+          WHERE ms.Manutencao_idManutencao = m.idManutencao) AS totalPecas
        FROM Manutencao m
        INNER JOIN Carro ca ON ca.idCarro = m.Carro_idCarro
        INNER JOIN Cliente cl ON cl.idCliente = ca.Cliente_idCliente
@@ -365,7 +373,11 @@ async function historicoPorCarro(req, res) {
            SELECT COALESCE(SUM(ms.valorMaoObra), 0)
            FROM Manutencao_Servico ms
            WHERE ms.Manutencao_idManutencao = m.idManutencao
-         ) AS totalMaoObra
+         ) AS totalMaoObra,
+         (SELECT COALESCE(SUM(ROUND(mp.quantidade * mp.valorUnitario, 2)), 0)
+          FROM Manutencao_Peca mp JOIN Manutencao_Servico ms
+          ON ms.idManutencaoServico = mp.Manutencao_Servico_idManutencaoServico
+          WHERE ms.Manutencao_idManutencao = m.idManutencao) AS totalPecas
        FROM Manutencao m
        WHERE m.Carro_idCarro = ?
        ORDER BY m.dataManutencao DESC, m.idManutencao DESC`,
@@ -419,6 +431,13 @@ async function detalhar(req, res) {
       [id]
     );
 
+    const [pecas] = await pool.execute(
+      `SELECT mp.*, mp.Pecas_idPecas AS idPecas, p.nome, f.nomeLoja AS fornecedor
+       FROM Manutencao_Peca mp JOIN Pecas p ON p.idPecas = mp.Pecas_idPecas
+       LEFT JOIN Fornecedor f ON f.idFornecedor = mp.Fornecedor_idFornecedor
+       JOIN Manutencao_Servico ms ON ms.idManutencaoServico = mp.Manutencao_Servico_idManutencaoServico
+       WHERE ms.Manutencao_idManutencao = ? ORDER BY mp.idManutencaoPeca`, [id]);
+    for (const servico of servicos) servico.pecas = pecas.filter(p => p.Manutencao_Servico_idManutencaoServico === servico.idManutencaoServico);
     return res.json({
       ...registros[0],
       servicos
@@ -475,7 +494,7 @@ async function editar(req, res) {
 
       ids.add(id);
 
-      return { idServico: id, valorMaoObra: String(valor) };
+      return { idServico: id, valorMaoObra: String(valor), pecas: validarPecas(servico.pecas) };
     });
 
     const observacoes = typeof body.observacoes === "string"
@@ -533,6 +552,7 @@ async function editar(req, res) {
     );
     for (const antigo of existentes) {
       if (!ids.has(antigo.Servico_idServico)) {
+        await conexao.execute("DELETE FROM Manutencao_Peca WHERE Manutencao_Servico_idManutencaoServico = ?", [antigo.idManutencaoServico]);
         await conexao.execute(
           "DELETE FROM Manutencao_Servico WHERE idManutencaoServico = ?",
           [antigo.idManutencaoServico]
@@ -546,11 +566,13 @@ async function editar(req, res) {
           "UPDATE Manutencao_Servico SET valorMaoObra = ? WHERE idManutencaoServico = ?",
           [servico.valorMaoObra, antigo.idManutencaoServico]
         );
+        await salvarPecas(conexao, antigo.idManutencaoServico, servico.pecas);
       } else {
-        await conexao.execute(
+        const [novoServico] = await conexao.execute(
           `INSERT INTO Manutencao_Servico (Manutencao_idManutencao, Servico_idServico, valorMaoObra)
            VALUES (?, ?, ?)`, [id, servico.idServico, servico.valorMaoObra]
         );
+        await salvarPecas(conexao, novoServico.insertId, servico.pecas || []);
       }
     }
 
@@ -572,4 +594,4 @@ async function editar(req, res) {
   }
 }
 
-module.exports = { editar, cadastrar, listar, atualizarStatus, historicoPorCarro, detalhar };
+module.exports = { excluir, editar, cadastrar, listar, atualizarStatus, historicoPorCarro, detalhar };

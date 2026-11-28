@@ -4,19 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manutenções | Oficina</title>
-  <link rel="stylesheet" href="/css/clientes.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
   <script src="/js/modais.js" defer></script>
-  <script src="/js/manutencoes.js" defer></script>
+  <script src="/js/manutencoes.js?v=descricao-20261128" defer></script>
+<style>
+fieldset {min-width:0;display:grid;gap:10px;border:1px solid #d1d5db;border-radius:8px;padding:16px}
+#pecasDoServico li,#servicosSelecionados li {overflow-wrap:anywhere;white-space:normal;margin-bottom:16px}
+#pecasDoServico button {margin:6px}
+</style>
+<link rel="stylesheet" href="/css/navbar.css?v=20261128">
+<link rel="stylesheet" href="/css/interface.css?v=20261128">
 </head>
-<body>
-  <main>
-    <nav>
-      <a href="/">Página inicial</a> |
-      <a href="/clientes.html">Clientes</a> |
-      <a href="/carros.html">Veículos</a>
-    </nav>
+<body class="pagina-interna">
+<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html" aria-current="page">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões</a><a href="/notificacoes.html">Notificações</a><a href="/pecas.html">Peças</a></nav></div></header>
 
-    <header class="cabecalho-lista"><h1>Manutenções</h1><button id="novoCadastro" type="button">Nova manutenção</button></header>
+  <main>
+    
+
+    <p class="pagina-legenda">GESTÃO DA OFICINA</p>
+<header class="cabecalho-lista"><h1>Manutenções</h1><button id="novoCadastro" type="button">Nova manutenção</button></header>
     <p id="avisoPagina" role="status" aria-live="polite"></p>
 
 
@@ -46,7 +52,7 @@
               <th>Cliente</th>
               <th>Data prevista/conclusão</th>
               <th>Status</th>
-              <th>Mão de obra</th>
+              <th>Total (serviços + peças)</th>
               <th>Ações</th>
             </tr>
           </thead>
@@ -110,10 +116,24 @@
         <input id="valorMaoObra" type="number"
                min="0" max="99999999.99" step="0.01">
 
+        <fieldset>
+          <legend>Peças deste serviço</legend>
+          <p>Selecione o serviço e adicione suas peças. Informe fornecedor e valores unitários neste atendimento. Serviços sem peças também são permitidos.</p>
+          <label for="idPeca">Peça</label><select id="idPeca"><option value="">Selecione uma peça</option></select>
+          <label for="fornecedorPeca">Fornecedor</label><select id="fornecedorPeca"><option value="">Não informado</option></select>
+          <label for="descricaoPeca">Descrição da peça neste atendimento (opcional)</label>
+          <textarea id="descricaoPeca" maxlength="1000" rows="3" placeholder="Ex.: marca, código, especificação ou observação sobre a peça utilizada"></textarea>
+          <label for="quantidadePeca">Quantidade (unidades ou litros)</label><input id="quantidadePeca" type="number" min="0.001" max="9999999.999" step="0.001">
+          <label for="custoUnitarioPeca">Custo unitário para a oficina — R$</label><input id="custoUnitarioPeca" type="number" min="0" max="99999999.99" step="0.01">
+          <label for="valorUnitarioPeca">Preço unitário cobrado do cliente — R$</label><input id="valorUnitarioPeca" type="number" min="0" max="99999999.99" step="0.01">
+          <button type="button" id="adicionarPeca">Adicionar peça ao serviço</button>
+          <ul id="pecasDoServico"></ul>
+        </fieldset>
         <button id="adicionarServico" type="button" disabled>
           Adicionar serviço
         </button>
 
+        <button type="button" id="cancelarServico">Limpar edição do serviço</button>
         <ul id="servicosSelecionados"></ul>
         <p id="total">Total de mão de obra: R$ 0,00</p>
 

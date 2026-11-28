@@ -10,4 +10,6 @@ router.get("/:id", controller.detalhar);
 router.put("/:id", controller.editar);
 router.patch("/:id/status", controller.atualizarStatus);
 
+router.delete("/:id", controller.excluir);
+
 module.exports = router;

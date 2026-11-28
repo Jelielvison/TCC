@@ -1,3 +1,4 @@
+const {registrarGrupoNaConexao} = require("./agrupamentoNotificacaoService");
 const pool = require("../config/database");
 const { consultarPrevisoes } = require("./consultaPrevisaoService");
 const { prepararAlerta } = require("./regraNotificacaoService");
@@ -57,4 +58,10 @@ async function registrarContato(id, mensagem, observacao) {
     return { mensagem: "Contato registrado com sucesso." };
   });
 }
-module.exports = { sincronizar, registrarContato };
+async function registrarContatoGrupo(ids, mensagem, observacao) {
+  return comTransacaoSerializada(async conexao => {
+    await sincronizarNaConexao(conexao);
+    return registrarGrupoNaConexao(conexao, ids, mensagem, observacao);
+  });
+}
+module.exports = { sincronizar, registrarContato, registrarContatoGrupo };

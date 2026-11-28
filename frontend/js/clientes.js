@@ -125,6 +125,14 @@ async function carregarClientes() {
       );
 
       acoes.appendChild(editar);
+      const excluir = document.createElement("button");
+      excluir.type = "button";
+      excluir.textContent = "Excluir";
+      excluir.style.backgroundColor = "#b91c1c";
+      excluir.disabled = salvando;
+      excluir.setAttribute("aria-label", "Excluir " + cliente.nome);
+      excluir.addEventListener("click", () => excluirRegistro(cliente.idCliente, cliente.nome));
+      acoes.appendChild(excluir);
       linha.appendChild(acoes);
       lista.appendChild(linha);
     }
@@ -218,3 +226,24 @@ document.getElementById("novoCadastro").addEventListener("click", () => {
   modalCadastro.abrir();
 });
 cancelar.addEventListener("click", () => modalCadastro.fechar());
+
+async function excluirRegistro(id, identificacao) {
+  if (salvando) return;
+  const confirmou = window.confirm(`Excluir ${identificacao}?
+
+O endereço desse cliente também será removido. A exclusão será bloqueada se houver veículos ou notificações vinculados.
+
+Esta operação não pode ser desfeita.`);
+  if (!confirmou) return;
+  definirSalvando(true);
+  document.getElementById("avisoPagina").textContent = "Excluindo...";
+  try {
+    const resultado = await requisicao(`/api/clientes/${id}`, { method: "DELETE" });
+    await carregarClientes();
+    document.getElementById("avisoPagina").textContent = resultado.mensagem;
+  } catch (error) {
+    document.getElementById("avisoPagina").textContent = error.message;
+  } finally {
+    definirSalvando(false);
+  }
+}

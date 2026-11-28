@@ -30,6 +30,9 @@ app.use("/api/carros", carroRoutes);
 const servicoRoutes = require("./routes/servicoRoutes");
 app.use("/api/servicos", servicoRoutes);
 
+app.use("/api/fornecedores", require("./routes/fornecedorRoutes"));
+app.use("/api/pecas", require("./routes/pecaRoutes"));
+
 const manutencaoRoutes = require("./routes/manutencaoRoutes");
 app.use("/api/manutencoes", manutencaoRoutes);
 

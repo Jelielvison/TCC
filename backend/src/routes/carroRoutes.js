@@ -10,4 +10,6 @@ router.put("/:id", controller.editar);
 router.post("/:id/quilometragem", controller.registrarQuilometragem);
 router.get("/:id/quilometragem", controller.historicoQuilometragem);
 
+router.delete("/:id", controller.excluir);
+
 module.exports = router;
