@@ -59,6 +59,6 @@ app.get("/api/status", async (req, res) => {
   }
 });
 
-app.listen(port, "127.0.0.1", () => {
-  console.log(`Sistema disponível em http://localhost:${port}`);
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Servidor iniciado na porta ${port}`);
 });
