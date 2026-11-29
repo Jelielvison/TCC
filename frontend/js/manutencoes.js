@@ -168,7 +168,7 @@ function mostrarSelecionados() {
       servicoEmEdicao = servico.idServico;
       elemento("idServico").value = servico.idServico;
       elemento("valorMaoObra").value = servico.valorMaoObra;
-      pecasDoServico = (servico.pecas || []).map(p => ({...p}));
+      pecasDoServico = (servico.pecas || []).map(p => ({ ...p }));
       mostrarPecas(); adicionar.textContent = "Salvar serviço na lista";
     });
     item.append(texto, editar, remover);
@@ -220,7 +220,7 @@ adicionar.addEventListener("click", () => {
     idServico: id,
     nome: servico.nome,
     valorMaoObra: Number(valor).toFixed(2),
-    pecas: pecasDoServico.map(p => ({...p}))
+    pecas: pecasDoServico.map(p => ({ ...p }))
   });
   limparServico();
 
@@ -619,7 +619,7 @@ async function abrirEdicaoManutencao(id) {
     selecionados = registro.servicos.map(s => ({
       idServico: s.idServico, nome: s.nome,
       valorMaoObra: Number(s.valorMaoObra).toFixed(2),
-      pecas: (s.pecas || []).map(p => ({...p}))
+      pecas: (s.pecas || []).map(p => ({ ...p }))
     }));
     limparServico();
     mostrarSelecionados();
@@ -658,68 +658,68 @@ Esta operação não pode ser desfeita.`);
 
 function subtotalPeca(p, campo) {
   const inteiro = (valor, casas) => {
-    const [a,b=''] = String(valor).split('.');
-    return BigInt(a || '0') * (10n ** BigInt(casas)) + BigInt(b.padEnd(casas,'0').slice(0,casas) || '0');
+    const [a, b = ''] = String(valor).split('.');
+    return BigInt(a || '0') * (10n ** BigInt(casas)) + BigInt(b.padEnd(casas, '0').slice(0, casas) || '0');
   };
-  return Number((inteiro(p.quantidade,3) * inteiro(p[campo] ?? 0,2) + 500n) / 1000n) / 100;
+  return Number((inteiro(p.quantidade, 3) * inteiro(p[campo] ?? 0, 2) + 500n) / 1000n) / 100;
 }
 function totalPecas(servicos, campo) {
-  return (servicos || []).reduce((total,s) => total + (s.pecas || []).reduce((a,p) => a + Math.round(subtotalPeca(p,campo)*100),0),0)/100;
+  return (servicos || []).reduce((total, s) => total + (s.pecas || []).reduce((a, p) => a + Math.round(subtotalPeca(p, campo) * 100), 0), 0) / 100;
 }
 function custoTexto(servicos) {
-  return (servicos || []).some(s => (s.pecas || []).some(p => p.custoUnitario == null)) ? 'Não informado em todas as peças' : moeda(totalPecas(servicos,'custoUnitario'));
+  return (servicos || []).some(s => (s.pecas || []).some(p => p.custoUnitario == null)) ? 'Não informado em todas as peças' : moeda(totalPecas(servicos, 'custoUnitario'));
 }
 function descreverPecas(itens) {
-  return itens.length ? itens.map(p => `${p.nome}: descrição ${p.descricao || "não informada"}; fornecedor ${p.fornecedor || "não informado"}; quantidade ${Number(p.quantidade).toLocaleString('pt-BR')}; custo unitário ${p.custoUnitario == null ? 'não informado' : moeda(p.custoUnitario)}; preço unitário ${moeda(p.valorUnitario)}; subtotal ao cliente ${moeda(subtotalPeca(p,'valorUnitario'))}`).join(' | ') : 'Sem peças.';
+  return itens.length ? itens.map(p => `${p.nome}: descrição ${p.descricao || "não informada"}; fornecedor ${p.fornecedor || "não informado"}; quantidade ${Number(p.quantidade).toLocaleString('pt-BR')}; custo unitário ${p.custoUnitario == null ? 'não informado' : moeda(p.custoUnitario)}; preço unitário ${moeda(p.valorUnitario)}; subtotal ao cliente ${moeda(subtotalPeca(p, 'valorUnitario'))}`).join(' | ') : 'Sem peças.';
 }
 function limparPeca() {
-  for (const id of ['idPeca','descricaoPeca','fornecedorPeca','quantidadePeca','custoUnitarioPeca','valorUnitarioPeca']) elemento(id).value='';
+  for (const id of ['idPeca', 'descricaoPeca', 'fornecedorPeca', 'quantidadePeca', 'custoUnitarioPeca', 'valorUnitarioPeca']) elemento(id).value = '';
 }
 function limparServico() {
-  servicoEmEdicao=null;pecasDoServico=[];limparPeca();
-  elemento('idServico').value='';elemento('valorMaoObra').value='';
-  adicionar.textContent='Adicionar serviço';mostrarPecas();
+  servicoEmEdicao = null; pecasDoServico = []; limparPeca();
+  elemento('idServico').value = ''; elemento('valorMaoObra').value = '';
+  adicionar.textContent = 'Adicionar serviço'; mostrarPecas();
 }
 function mostrarPecas() {
-  const lista=elemento('pecasDoServico');lista.replaceChildren();
-  pecasDoServico.forEach((p,i)=>{
-    const li=document.createElement('li'),texto=document.createElement('span');
-    texto.textContent=descreverPecas([p]);li.append(texto);
-    const editar=document.createElement('button');editar.type='button';editar.textContent='Editar peça';
-    editar.addEventListener('click',()=>{
-      if(ocupado)return;
-      if(elemento('idPeca').value){mensagem.textContent='Adicione ou limpe a peça em edição primeiro.';return;}
-      elemento('descricaoPeca').value=p.descricao ?? '';
-      elemento('fornecedorPeca').value=p.Fornecedor_idFornecedor ?? '';
-      elemento('idPeca').value=p.idPecas;elemento('quantidadePeca').value=p.quantidade;
-      elemento('custoUnitarioPeca').value=p.custoUnitario ?? '';elemento('valorUnitarioPeca').value=p.valorUnitario;
-      pecasDoServico.splice(i,1);mostrarPecas();
+  const lista = elemento('pecasDoServico'); lista.replaceChildren();
+  pecasDoServico.forEach((p, i) => {
+    const li = document.createElement('li'), texto = document.createElement('span');
+    texto.textContent = descreverPecas([p]); li.append(texto);
+    const editar = document.createElement('button'); editar.type = 'button'; editar.textContent = 'Editar peça';
+    editar.addEventListener('click', () => {
+      if (ocupado) return;
+      if (elemento('idPeca').value) { mensagem.textContent = 'Adicione ou limpe a peça em edição primeiro.'; return; }
+      elemento('descricaoPeca').value = p.descricao ?? '';
+      elemento('fornecedorPeca').value = p.Fornecedor_idFornecedor ?? '';
+      elemento('idPeca').value = p.idPecas; elemento('quantidadePeca').value = p.quantidade;
+      elemento('custoUnitarioPeca').value = p.custoUnitario ?? ''; elemento('valorUnitarioPeca').value = p.valorUnitario;
+      pecasDoServico.splice(i, 1); mostrarPecas();
     });
-    const remover=document.createElement('button');remover.type='button';remover.textContent='Remover peça';
-    remover.addEventListener('click',()=>{if(ocupado)return;pecasDoServico.splice(i,1);mostrarPecas();});
-    li.append(editar,remover);lista.append(li);
+    const remover = document.createElement('button'); remover.type = 'button'; remover.textContent = 'Remover peça';
+    remover.addEventListener('click', () => { if (ocupado) return; pecasDoServico.splice(i, 1); mostrarPecas(); });
+    li.append(editar, remover); lista.append(li);
   });
 }
-elemento('cancelarServico').addEventListener('click',()=>{if(!ocupado){limparServico();mensagem.textContent='';}});
-elemento('idPeca').addEventListener('change',()=>{
-  const p=pecas.find(p=>p.idPecas===Number(elemento('idPeca').value));
-  elemento('quantidadePeca').value=p ? '1' : '';
-  elemento('descricaoPeca').value='';
-  elemento('custoUnitarioPeca').value='';
-  elemento('fornecedorPeca').value='';
-  elemento('valorUnitarioPeca').value='';
+elemento('cancelarServico').addEventListener('click', () => { if (!ocupado) { limparServico(); mensagem.textContent = ''; } });
+elemento('idPeca').addEventListener('change', () => {
+  const p = pecas.find(p => p.idPecas === Number(elemento('idPeca').value));
+  elemento('quantidadePeca').value = p ? '1' : '';
+  elemento('descricaoPeca').value = '';
+  elemento('custoUnitarioPeca').value = '';
+  elemento('fornecedorPeca').value = '';
+  elemento('valorUnitarioPeca').value = '';
 });
-elemento('adicionarPeca').addEventListener('click',()=>{
-  if(ocupado)return;
-  if(!elemento('idServico').value){mensagem.textContent='Selecione o serviço antes de adicionar suas peças.';return;}
-  const p=pecas.find(p=>p.idPecas===Number(elemento('idPeca').value));
-  if(!p){mensagem.textContent='Selecione uma peça.';return;}
+elemento('adicionarPeca').addEventListener('click', () => {
+  if (ocupado) return;
+  if (!elemento('idServico').value) { mensagem.textContent = 'Selecione o serviço antes de adicionar suas peças.'; return; }
+  const p = pecas.find(p => p.idPecas === Number(elemento('idPeca').value));
+  if (!p) { mensagem.textContent = 'Selecione uma peça.'; return; }
   if (elemento('descricaoPeca').value.length > 1000) {
     mensagem.textContent = 'A descrição da peça deve ter até 1.000 caracteres.'; return;
   }
-  const campos=[['quantidadePeca',/^\d{1,7}(\.\d{1,3})?$/],['custoUnitarioPeca',/^\d{1,8}(\.\d{1,2})?$/],['valorUnitarioPeca',/^\d{1,8}(\.\d{1,2})?$/]];
-  for(const [id,regex] of campos){const e=elemento(id);if(!regex.test(e.value) || !e.checkValidity()){mensagem.textContent='Preencha quantidade, custo e preço unitário com valores válidos.';e.reportValidity();return;}}
-  if(pecasDoServico.some(item=>item.idPecas===p.idPecas)){mensagem.textContent='Peça já adicionada. Edite sua quantidade.';return;}
-  pecasDoServico.push({descricao: elemento("descricaoPeca").value.trim() || null, Fornecedor_idFornecedor: Number(elemento("fornecedorPeca").value) || null, fornecedor: fornecedores.find(f=>f.idFornecedor === Number(elemento("fornecedorPeca").value))?.nomeLoja || null, idPecas:p.idPecas,nome:p.nome,quantidade:elemento('quantidadePeca').value,custoUnitario:elemento('custoUnitarioPeca').value,valorUnitario:elemento('valorUnitarioPeca').value});
-  limparPeca();mostrarPecas();mensagem.textContent='';
+  const campos = [['quantidadePeca', /^\d{1,7}(\.\d{1,3})?$/], ['custoUnitarioPeca', /^\d{1,8}(\.\d{1,2})?$/], ['valorUnitarioPeca', /^\d{1,8}(\.\d{1,2})?$/]];
+  for (const [id, regex] of campos) { const e = elemento(id); if (!regex.test(e.value) || !e.checkValidity()) { mensagem.textContent = 'Preencha quantidade, custo e preço unitário com valores válidos.'; e.reportValidity(); return; } }
+  if (pecasDoServico.some(item => item.idPecas === p.idPecas)) { mensagem.textContent = 'Peça já adicionada. Edite sua quantidade.'; return; }
+  pecasDoServico.push({ descricao: elemento("descricaoPeca").value.trim() || null, Fornecedor_idFornecedor: Number(elemento("fornecedorPeca").value) || null, fornecedor: fornecedores.find(f => f.idFornecedor === Number(elemento("fornecedorPeca").value))?.nomeLoja || null, idPecas: p.idPecas, nome: p.nome, quantidade: elemento('quantidadePeca').value, custoUnitario: elemento('custoUnitarioPeca').value, valorUnitario: elemento('valorUnitarioPeca').value });
+  limparPeca(); mostrarPecas(); mensagem.textContent = '';
 });

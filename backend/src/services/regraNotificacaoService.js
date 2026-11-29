@@ -14,7 +14,7 @@ function prepararAlerta(p, hoje) {
   return {
     tipo, chave: [p.idCarro, p.idServico, p.idManutencaoServico, p.idCliente].join(":"),
     mensagem: `Olá, ${p.nomeCliente}! Aqui é da JM Moura Mecânica Automotiva. ${partes[tipo]}`,
-    dados: {...p, dataCalculo: hoje, motivoNotificacao: pendencia?.motivo || p.motivo}
+    dados: { ...p, dataCalculo: hoje, motivoNotificacao: pendencia?.motivo || p.motivo }
   };
 }
 module.exports = { prepararAlerta };

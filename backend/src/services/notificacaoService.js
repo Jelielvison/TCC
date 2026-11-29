@@ -1,4 +1,4 @@
-const {registrarGrupoNaConexao} = require("./agrupamentoNotificacaoService");
+const { registrarGrupoNaConexao } = require("./agrupamentoNotificacaoService");
 const pool = require("../config/database");
 const { consultarPrevisoes } = require("./consultaPrevisaoService");
 const { prepararAlerta } = require("./regraNotificacaoService");
@@ -27,7 +27,7 @@ async function sincronizarNaConexao(conexao) {
   // Dentro da transação, encerra pendências antigas e reativa somente os ciclos atuais.
   await conexao.execute(`UPDATE Notificacao SET status = 'encerrada', dataEncerramento = NOW(), dataAtualizacao = NOW()
     WHERE Manutencao_Servico_idManutencaoServico IS NOT NULL AND status = 'pendente'`);
-  for (const {p, alerta} of alertas) {
+  for (const { p, alerta } of alertas) {
     await conexao.execute(`INSERT INTO Notificacao
       (dataGeracao, status, dataContato, mensagem, Previsao_Manutencao_idPrevisao,
        Carro_idCarro, Servico_idServico, Manutencao_Servico_idManutencaoServico, Cliente_idCliente,

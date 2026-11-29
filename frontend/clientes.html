@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,17 +8,34 @@
   <link rel="stylesheet" href="/css/dashboard.css">
   <script src="/js/modais.js" defer></script>
   <script src="/js/clientes.js" defer></script>
-<link rel="stylesheet" href="/css/navbar.css?v=20261128">
-<link rel="stylesheet" href="/css/interface.css?v=20261128">
-<link rel="stylesheet" href="/css/clientes-tabela.css?v=20261129">
+  <link rel="stylesheet" href="/css/navbar.css?v=20261128">
+  <link rel="stylesheet" href="/css/interface.css?v=20261128">
+  <link rel="stylesheet" href="/css/clientes-tabela.css?v=20261129">
 </head>
+
 <body class="pagina-interna">
-<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html" aria-current="page">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões</a><a href="/notificacoes.html">Notificações</a><a href="/pecas.html">Peças</a></nav></div></header>
+  <header class="oficina-navbar">
+    <div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/"
+        aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a>
+      <nav class="oficina-navbar-links" aria-label="Navegação principal">
+        <a href="/clientes.html" aria-current="page">Clientes</a>
+        <a href="/carros.html">Veículos</a>
+        <a href="/servicos.html">Serviços</a>
+        <a href="/manutencoes.html">Manutenções</a>
+        <a href="/historico.html">Histórico</a>
+        <a href="/previsoes.html">Previsões</a>
+        <a href="/notificacoes.html">Notificações</a>
+        <a href="/pecas.html">Peças</a>
+      </nav>
+    </div>
+  </header>
 
   <main>
-    
+
     <p class="pagina-legenda">GESTÃO DA OFICINA</p>
-<header class="cabecalho-lista"><h1>Clientes</h1><button id="novoCadastro" type="button">Novo cliente</button></header>
+    <header class="cabecalho-lista">
+      <h1>Clientes</h1><button id="novoCadastro" type="button">Novo cliente</button>
+    </header>
     <p id="avisoPagina" role="status" aria-live="polite"></p>
 
 
@@ -49,7 +67,7 @@
         </table>
       </div>
     </section>
-      <dialog id="modalCadastro" aria-labelledby="tituloFormulario">
+    <dialog id="modalCadastro" aria-labelledby="tituloFormulario">
       <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
       <h2 id="tituloFormulario">Cadastrar cliente</h2>
 
@@ -58,16 +76,13 @@
         <input id="nome" name="nome" maxlength="100" required>
 
         <label for="email">E-mail</label>
-        <input id="email" name="email" type="email"
-               maxlength="100" required>
+        <input id="email" name="email" type="email" maxlength="100" required>
 
         <label for="telefone">Telefone com DDD</label>
-        <input id="telefone" name="telefone" type="tel"
-               maxlength="20" required>
+        <input id="telefone" name="telefone" type="tel" maxlength="20" required>
 
         <label for="cpf">CPF</label>
-        <input id="cpf" name="cpf" inputmode="numeric"
-               maxlength="14" required>
+        <input id="cpf" name="cpf" inputmode="numeric" maxlength="14" required>
 
         <h3>Endereço</h3>
         <p>
@@ -80,12 +95,10 @@
         <input id="cep" name="cep" inputmode="numeric" maxlength="9">
 
         <label for="logradouro">Logradouro</label>
-        <input id="logradouro" name="logradouro"
-               maxlength="150" autocomplete="address-line1">
+        <input id="logradouro" name="logradouro" maxlength="150" autocomplete="address-line1">
 
         <label for="numero">Número</label>
-        <input id="numero" name="numero" maxlength="10"
-               placeholder="Ex.: 500 ou S/N">
+        <input id="numero" name="numero" maxlength="10" placeholder="Ex.: 500 ou S/N">
 
         <label for="complemento">Complemento</label>
         <input id="complemento" name="complemento" maxlength="100">
@@ -111,4 +124,5 @@
     </dialog>
   </main>
 </body>
+
 </html>

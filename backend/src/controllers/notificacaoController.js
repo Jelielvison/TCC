@@ -1,12 +1,14 @@
-const {agruparPendencias,validarIds} = require("../services/agrupamentoNotificacaoService");
+const { agruparPendencias, validarIds } = require("../services/agrupamentoNotificacaoService");
 const pool = require("../config/database");
 const service = require("../services/notificacaoService");
 function tratar(error, res) {
   console.error("Erro nas notificações:", error.code || error.message);
-  return res.status(error.status || 500).json({ mensagem: error.status ? error.message
-    : ["ER_BAD_FIELD_ERROR", "ER_NO_SUCH_TABLE"].includes(error.code)
-      ? "Execute o script de atualização de notificações no banco."
-      : "Não foi possível realizar a operação de notificações." });
+  return res.status(error.status || 500).json({
+    mensagem: error.status ? error.message
+      : ["ER_BAD_FIELD_ERROR", "ER_NO_SUCH_TABLE"].includes(error.code)
+        ? "Execute o script de atualização de notificações no banco."
+        : "Não foi possível realizar a operação de notificações."
+  });
 }
 async function sincronizar(req, res) {
   try { return res.json(await service.sincronizar()); } catch (error) { return tratar(error, res); }
@@ -36,14 +38,14 @@ async function contato(req, res) {
   }
   try { return res.json(await service.registrarContato(id, mensagem, observacao)); } catch (error) { return tratar(error, res); }
 }
-async function contatoGrupo(req,res) {
-  const body=req.body||{};
-  const mensagem=typeof body.mensagem === 'string' ? body.mensagem.trim() : '';
-  const observacao=typeof body.observacao === 'string' ? body.observacao.trim() : '';
-  if(!mensagem || mensagem.length>5000 || observacao.length>1000) return res.status(400).json({mensagem:'Informe mensagem de até 5.000 caracteres e observação de até 1.000.'});
+async function contatoGrupo(req, res) {
+  const body = req.body || {};
+  const mensagem = typeof body.mensagem === 'string' ? body.mensagem.trim() : '';
+  const observacao = typeof body.observacao === 'string' ? body.observacao.trim() : '';
+  if (!mensagem || mensagem.length > 5000 || observacao.length > 1000) return res.status(400).json({ mensagem: 'Informe mensagem de até 5.000 caracteres e observação de até 1.000.' });
   try {
-    const ids=validarIds(body.idsNotificacoes);
-    return res.json(await service.registrarContatoGrupo(ids,mensagem,observacao));
-  }catch(error){return tratar(error,res);}
+    const ids = validarIds(body.idsNotificacoes);
+    return res.json(await service.registrarContatoGrupo(ids, mensagem, observacao));
+  } catch (error) { return tratar(error, res); }
 }
 module.exports = { listar, sincronizar, contato, contatoGrupo };

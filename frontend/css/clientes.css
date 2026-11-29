@@ -157,13 +157,63 @@ td button {
 input[type="checkbox"] {
   width: auto;
 }
+
 /* Listagens e formulários em pop-up */
-.cabecalho-lista { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:20px 0; }
-dialog { border:0; border-radius:12px; padding:28px; width:min(720px, calc(100% - 24px)); max-height:90dvh; overflow-y:auto; color:#1f2937; box-shadow:0 20px 70px #0005; }
-dialog::backdrop { background:rgb(15 23 42 / 60%); }
-body:has(dialog[open]) { overflow:hidden; }
-dialog form { width:100%; max-width:none !important; }
-.fechar-modal { float:right; background:#e5e7eb; color:#1f2937; font-size:24px; padding:4px 12px; }
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
-#avisoPagina:empty { display:none; }
-@media(max-width:600px) { dialog { padding:18px; } }
+.cabecalho-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+dialog {
+  border: 0;
+  border-radius: 12px;
+  padding: 28px;
+  width: min(720px, calc(100% - 24px));
+  max-height: 90dvh;
+  overflow-y: auto;
+  color: #1f2937;
+  box-shadow: 0 20px 70px #0005;
+}
+
+dialog::backdrop {
+  background: rgb(15 23 42 / 60%);
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog form {
+  width: 100%;
+  max-width: none !important;
+}
+
+.fechar-modal {
+  float: right;
+  background: #e5e7eb;
+  color: #1f2937;
+  font-size: 24px;
+  padding: 4px 12px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+#avisoPagina:empty {
+  display: none;
+}
+
+@media(max-width:600px) {
+  dialog {
+    padding: 18px;
+  }
+}

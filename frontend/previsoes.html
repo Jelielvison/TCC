@@ -1,28 +1,91 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Próximas manutenções | Oficina</title>
-<link rel="stylesheet" href="/css/dashboard.css">
-<script src="/js/modais.js" defer></script><script src="/js/situacaoManutencao.js" defer></script><script src="/js/previsoes.js" defer></script>
-<link rel="stylesheet" href="/css/navbar.css?v=20261128">
-<link rel="stylesheet" href="/css/interface.css?v=20261128">
-</head>
-<body class="pagina-interna">
-<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html" aria-current="page">Previsões</a><a href="/notificacoes.html">Notificações</a><a href="/pecas.html">Peças</a></nav></div></header>
-<main>
 
-<p class="pagina-legenda">GESTÃO DA OFICINA</p>
-<header class="cabecalho-lista"><h1>Próximas manutenções e atrasadas</h1><a href="/servicos.html">Configurar serviços</a></header>
-<p>Os intervalos são definidos no cadastro de serviços para cidade, rural e rodovia, com prazo comum em meses. A lista considera os serviços já finalizados de cada veículo e os planos antigos. As previsões são recalculadas a cada consulta. Estimativas vencidas pelo uso pedem confirmação da quilometragem; os atrasos por km utilizam a leitura registrada.</p>
-<p id="avisoPagina" role="status" aria-live="polite"></p>
-<section><h2>Previsões por serviço</h2><p id="resumoSituacoes" role="status" aria-live="polite"></p>
-<form id="formFiltro" class="acoes">
-<label for="filtroCarro">Veículo</label><select id="filtroCarro"><option value="">Todos</option></select>
-<label for="filtroSituacao">Situação</label><select id="filtroSituacao"><option value="">Todas</option><option value="em_dia">Em dia</option><option value="proxima">Próxima — até 30 dias</option><option value="atrasada">Atrasadas</option><option value="limite">No limite hoje / km atingidos</option><option value="confirmar_quilometragem">Confirmar quilometragem</option><option value="sem_historico">Sem histórico finalizado</option><option value="tipo_uso_pendente">Definir uso do veículo</option><option value="servico_pendente">Configurar serviço</option><option value="dados_inconsistentes">Conferir dados</option></select>
-<button type="submit">Consultar / recalcular</button></form>
-<p id="statusLista" role="status" aria-live="polite"></p>
-<div class="tabela-container"><table><thead><tr><th>Veículo</th><th>Serviço</th><th>Limite (km)</th><th>Data estimada</th><th>Situação</th><th>Atraso por tempo</th><th>Km excedidos registrados</th><th>Ações</th></tr></thead><tbody id="listaPrevisoes"></tbody></table></div>
-</section>
-<dialog id="modalPrevisao" aria-labelledby="tituloPrevisao"><button type="button" class="fechar-modal" data-fechar="modalPrevisao" aria-label="Fechar detalhes">×</button><h2 id="tituloPrevisao">Detalhes do cálculo</h2><div id="detalhesPrevisao"></div><button type="button" data-fechar="modalPrevisao">Fechar</button></dialog>
-</main></body></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Próximas manutenções | Oficina</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/modais.js" defer></script>
+    <script src="/js/situacaoManutencao.js" defer></script>
+    <script src="/js/previsoes.js" defer></script>
+    <link rel="stylesheet" href="/css/navbar.css?v=20261128">
+    <link rel="stylesheet" href="/css/interface.css?v=20261128">
+</head>
+
+<body class="pagina-interna">
+    <header class="oficina-navbar">
+        <div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/"
+                aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a>
+            <nav class="oficina-navbar-links" aria-label="Navegação principal">
+                <a href="/clientes.html">Clientes</a>
+                <a href="/carros.html">Veículos</a>
+                <a href="/servicos.html">Serviços</a>
+                <a href="/manutencoes.html">Manutenções</a>
+                <a href="/historico.html">Histórico</a>
+                <a href="/previsoes.html" aria-current="page">Previsões</a>
+                <a href="/notificacoes.html">Notificações</a>
+                <a href="/pecas.html">Peças</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+
+        <p class="pagina-legenda">GESTÃO DA OFICINA</p>
+        <header class="cabecalho-lista">
+            <h1>Próximas manutenções e atrasadas</h1><a href="/servicos.html">Configurar serviços</a>
+        </header>
+        <p>Os intervalos são definidos no cadastro de serviços para cidade, rural e rodovia, com prazo comum em meses. A
+            lista considera os serviços já finalizados de cada veículo e os planos antigos. As previsões são
+            recalculadas a cada consulta. Estimativas vencidas pelo uso pedem confirmação da quilometragem; os atrasos
+            por km utilizam a leitura registrada.</p>
+        <p id="avisoPagina" role="status" aria-live="polite"></p>
+        <section>
+            <h2>Previsões por serviço</h2>
+            <p id="resumoSituacoes" role="status" aria-live="polite"></p>
+            <form id="formFiltro" class="acoes">
+                <label for="filtroCarro">Veículo</label><select id="filtroCarro">
+                    <option value="">Todos</option>
+                </select>
+                <label for="filtroSituacao">Situação</label><select id="filtroSituacao">
+                    <option value="">Todas</option>
+                    <option value="em_dia">Em dia</option>
+                    <option value="proxima">Próxima — até 30 dias</option>
+                    <option value="atrasada">Atrasadas</option>
+                    <option value="limite">No limite hoje / km atingidos</option>
+                    <option value="confirmar_quilometragem">Confirmar quilometragem</option>
+                    <option value="sem_historico">Sem histórico finalizado</option>
+                    <option value="tipo_uso_pendente">Definir uso do veículo</option>
+                    <option value="servico_pendente">Configurar serviço</option>
+                    <option value="dados_inconsistentes">Conferir dados</option>
+                </select>
+                <button type="submit">Consultar / recalcular</button>
+            </form>
+            <p id="statusLista" role="status" aria-live="polite"></p>
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Veículo</th>
+                            <th>Serviço</th>
+                            <th>Limite (km)</th>
+                            <th>Data estimada</th>
+                            <th>Situação</th>
+                            <th>Atraso por tempo</th>
+                            <th>Km excedidos registrados</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaPrevisoes"></tbody>
+                </table>
+            </div>
+        </section>
+        <dialog id="modalPrevisao" aria-labelledby="tituloPrevisao"><button type="button" class="fechar-modal"
+                data-fechar="modalPrevisao" aria-label="Fechar detalhes">×</button>
+            <h2 id="tituloPrevisao">Detalhes do cálculo</h2>
+            <div id="detalhesPrevisao"></div><button type="button" data-fechar="modalPrevisao">Fechar</button>
+        </dialog>
+    </main>
+</body>
+
+</html>

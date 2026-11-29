@@ -7,7 +7,7 @@ const mensagemKm = document.getElementById("mensagemQuilometragem");
 const modalKm = configurarModal("modalQuilometragem", () => salvandoLeitura);
 function dataLocalLeitura() {
   const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}T${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
 function bloquearLeitura(ativo) {
   document.querySelectorAll("#formQuilometragem input, #modalQuilometragem button").forEach(e => e.disabled = ativo);
@@ -64,7 +64,7 @@ document.getElementById("formQuilometragem").addEventListener("submit", async e 
   salvandoLeitura = true; bloquearLeitura(true); mensagemKm.textContent = "Salvando...";
   try {
     const resultado = await requisicao(`/api/carros/${veiculoLeitura}/quilometragem`, {
-      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(dados)
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados)
     });
     modalKm.fechar();
     document.getElementById("avisoPagina").textContent = resultado.mensagem;

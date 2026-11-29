@@ -1,4 +1,4 @@
-const {validarPecas, salvarPecas} = require("../services/pecasManutencaoService");
+const { validarPecas, salvarPecas } = require("../services/pecasManutencaoService");
 const { criarExclusao } = require("../services/exclusaoService");
 const excluir = criarExclusao("manutencoes");
 const pool = require("../config/database");

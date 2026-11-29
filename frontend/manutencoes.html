@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,22 +8,55 @@
   <link rel="stylesheet" href="/css/dashboard.css">
   <script src="/js/modais.js" defer></script>
   <script src="/js/manutencoes.js?v=descricao-20261128" defer></script>
-<style>
-fieldset {min-width:0;display:grid;gap:10px;border:1px solid #d1d5db;border-radius:8px;padding:16px}
-#pecasDoServico li,#servicosSelecionados li {overflow-wrap:anywhere;white-space:normal;margin-bottom:16px}
-#pecasDoServico button {margin:6px}
-</style>
-<link rel="stylesheet" href="/css/navbar.css?v=20261128">
-<link rel="stylesheet" href="/css/interface.css?v=20261128">
+  <style>
+    fieldset {
+      min-width: 0;
+      display: grid;
+      gap: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 16px
+    }
+
+    #pecasDoServico li,
+    #servicosSelecionados li {
+      overflow-wrap: anywhere;
+      white-space: normal;
+      margin-bottom: 16px
+    }
+
+    #pecasDoServico button {
+      margin: 6px
+    }
+  </style>
+  <link rel="stylesheet" href="/css/navbar.css?v=20261128">
+  <link rel="stylesheet" href="/css/interface.css?v=20261128">
 </head>
+
 <body class="pagina-interna">
-<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html" aria-current="page">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões</a><a href="/notificacoes.html">Notificações</a><a href="/pecas.html">Peças</a></nav></div></header>
+  <header class="oficina-navbar">
+    <div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/"
+        aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a>
+      <nav class="oficina-navbar-links" aria-label="Navegação principal">
+        <a href="/clientes.html">Clientes</a>
+        <a href="/carros.html">Veículos</a>
+        <a href="/servicos.html">Serviços</a>
+        <a href="/manutencoes.html" aria-current="page">Manutenções</a>
+        <a href="/historico.html">Histórico</a>
+        <a href="/previsoes.html">Previsões</a>
+        <a href="/notificacoes.html">Notificações</a>
+        <a href="/pecas.html">Peças</a>
+      </nav>
+    </div>
+  </header>
 
   <main>
-    
+
 
     <p class="pagina-legenda">GESTÃO DA OFICINA</p>
-<header class="cabecalho-lista"><h1>Manutenções</h1><button id="novoCadastro" type="button">Nova manutenção</button></header>
+    <header class="cabecalho-lista">
+      <h1>Manutenções</h1><button id="novoCadastro" type="button">Nova manutenção</button>
+    </header>
     <p id="avisoPagina" role="status" aria-live="polite"></p>
 
 
@@ -62,7 +96,8 @@ fieldset {min-width:0;display:grid;gap:10px;border:1px solid #d1d5db;border-radi
     </section>
 
     <dialog id="painelConclusao" aria-labelledby="tituloConclusao">
-      <button type="button" class="fechar-modal" data-fechar="painelConclusao" aria-label="Fechar finalização">×</button>
+      <button type="button" class="fechar-modal" data-fechar="painelConclusao"
+        aria-label="Fechar finalização">×</button>
       <h2 id="tituloConclusao">Finalizar manutenção <span id="idConclusao"></span></h2>
 
       <form id="formConclusao" class="formulario">
@@ -70,12 +105,10 @@ fieldset {min-width:0;display:grid;gap:10px;border:1px solid #d1d5db;border-radi
         <input id="dataConclusao" type="date" required>
 
         <label for="kmConclusao">Quilometragem na conclusão</label>
-        <input id="kmConclusao" type="number"
-               min="0" max="2147483647" step="1" required>
+        <input id="kmConclusao" type="number" min="0" max="2147483647" step="1" required>
 
         <label for="tempoMinutos">Duração do trabalho — minutos</label>
-        <input id="tempoMinutos" type="number"
-               min="0" max="2147483647" step="1" required>
+        <input id="tempoMinutos" type="number" min="0" max="2147483647" step="1" required>
 
         <div class="acoes">
           <button type="submit">Confirmar finalização</button>
@@ -85,7 +118,7 @@ fieldset {min-width:0;display:grid;gap:10px;border:1px solid #d1d5db;border-radi
 
       <p id="mensagemConclusao" role="status" aria-live="polite"></p>
     </dialog>
-      <dialog id="modalCadastro" aria-labelledby="tituloCadastro">
+    <dialog id="modalCadastro" aria-labelledby="tituloCadastro">
       <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
       <h2 id="tituloCadastro">Registrar trabalho</h2>
 
@@ -99,8 +132,7 @@ fieldset {min-width:0;display:grid;gap:10px;border:1px solid #d1d5db;border-radi
         <input id="dataManutencao" type="date" required>
 
         <label for="kmAtual">Quilometragem informada</label>
-        <input id="kmAtual" type="number"
-               min="0" max="2147483647" step="1" required>
+        <input id="kmAtual" type="number" min="0" max="2147483647" step="1" required>
 
         <label for="observacoes">Observações</label>
         <textarea id="observacoes" maxlength="5000" rows="3"></textarea>
@@ -113,19 +145,27 @@ fieldset {min-width:0;display:grid;gap:10px;border:1px solid #d1d5db;border-radi
         </select>
 
         <label for="valorMaoObra">Mão de obra — R$</label>
-        <input id="valorMaoObra" type="number"
-               min="0" max="99999999.99" step="0.01">
+        <input id="valorMaoObra" type="number" min="0" max="99999999.99" step="0.01">
 
         <fieldset>
           <legend>Peças deste serviço</legend>
-          <p>Selecione o serviço e adicione suas peças. Informe fornecedor e valores unitários neste atendimento. Serviços sem peças também são permitidos.</p>
-          <label for="idPeca">Peça</label><select id="idPeca"><option value="">Selecione uma peça</option></select>
-          <label for="fornecedorPeca">Fornecedor</label><select id="fornecedorPeca"><option value="">Não informado</option></select>
+          <p>Selecione o serviço e adicione suas peças. Informe fornecedor e valores unitários neste atendimento.
+            Serviços sem peças também são permitidos.</p>
+          <label for="idPeca">Peça</label><select id="idPeca">
+            <option value="">Selecione uma peça</option>
+          </select>
+          <label for="fornecedorPeca">Fornecedor</label><select id="fornecedorPeca">
+            <option value="">Não informado</option>
+          </select>
           <label for="descricaoPeca">Descrição da peça neste atendimento (opcional)</label>
-          <textarea id="descricaoPeca" maxlength="1000" rows="3" placeholder="Ex.: marca, código, especificação ou observação sobre a peça utilizada"></textarea>
-          <label for="quantidadePeca">Quantidade (unidades ou litros)</label><input id="quantidadePeca" type="number" min="0.001" max="9999999.999" step="0.001">
-          <label for="custoUnitarioPeca">Custo unitário para a oficina — R$</label><input id="custoUnitarioPeca" type="number" min="0" max="99999999.99" step="0.01">
-          <label for="valorUnitarioPeca">Preço unitário cobrado do cliente — R$</label><input id="valorUnitarioPeca" type="number" min="0" max="99999999.99" step="0.01">
+          <textarea id="descricaoPeca" maxlength="1000" rows="3"
+            placeholder="Ex.: marca, código, especificação ou observação sobre a peça utilizada"></textarea>
+          <label for="quantidadePeca">Quantidade (unidades ou litros)</label><input id="quantidadePeca" type="number"
+            min="0.001" max="9999999.999" step="0.001">
+          <label for="custoUnitarioPeca">Custo unitário para a oficina — R$</label><input id="custoUnitarioPeca"
+            type="number" min="0" max="99999999.99" step="0.01">
+          <label for="valorUnitarioPeca">Preço unitário cobrado do cliente — R$</label><input id="valorUnitarioPeca"
+            type="number" min="0" max="99999999.99" step="0.01">
           <button type="button" id="adicionarPeca">Adicionar peça ao serviço</button>
           <ul id="pecasDoServico"></ul>
         </fieldset>
@@ -145,11 +185,13 @@ fieldset {min-width:0;display:grid;gap:10px;border:1px solid #d1d5db;border-radi
       <p id="mensagem" role="status" aria-live="polite"></p>
     </dialog>
     <dialog id="modalDetalhesManutencao" aria-labelledby="tituloDetalhesManutencao">
-      <button type="button" class="fechar-modal" data-fechar="modalDetalhesManutencao" aria-label="Fechar detalhes">×</button>
+      <button type="button" class="fechar-modal" data-fechar="modalDetalhesManutencao"
+        aria-label="Fechar detalhes">×</button>
       <h2 id="tituloDetalhesManutencao">Detalhes da manutenção</h2>
       <div id="conteudoDetalhesManutencao" role="status" aria-live="polite"></div>
       <button type="button" data-fechar="modalDetalhesManutencao">Fechar</button>
     </dialog>
   </main>
 </body>
+
 </html>

@@ -66,7 +66,7 @@ function configurarModal(id, bloqueado) {
     };
     // O conteúdo chega depois da consulta à API. Apenas textos são reorganizados.
     const observador = new MutationObserver(organizar);
-    observador.observe(conteudo, {childList: true, subtree: true});
+    observador.observe(conteudo, { childList: true, subtree: true });
     organizar();
   }
 })();

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,17 +9,34 @@
   <script src="/js/modais.js" defer></script>
   <script src="/js/carros.js" defer></script>
   <script src="/js/quilometragem.js" defer></script>
-<link rel="stylesheet" href="/css/navbar.css?v=20261128">
-<link rel="stylesheet" href="/css/interface.css?v=20261128">
+  <link rel="stylesheet" href="/css/navbar.css?v=20261128">
+  <link rel="stylesheet" href="/css/interface.css?v=20261128">
 </head>
+
 <body class="pagina-interna">
-<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html" aria-current="page">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões</a><a href="/notificacoes.html">Notificações</a><a href="/pecas.html">Peças</a></nav></div></header>
+  <header class="oficina-navbar">
+    <div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/"
+        aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a>
+      <nav class="oficina-navbar-links" aria-label="Navegação principal">
+        <a href="/clientes.html">Clientes</a>
+        <a href="/carros.html" aria-current="page">Veículos</a>
+        <a href="/servicos.html">Serviços</a>
+        <a href="/manutencoes.html">Manutenções</a>
+        <a href="/historico.html">Histórico</a>
+        <a href="/previsoes.html">Previsões</a>
+        <a href="/notificacoes.html">Notificações</a>
+        <a href="/pecas.html">Peças</a>
+      </nav>
+    </div>
+  </header>
 
   <main>
-    
+
 
     <p class="pagina-legenda">GESTÃO DA OFICINA</p>
-<header class="cabecalho-lista"><h1>Veículos</h1><button id="novoCadastro" type="button">Novo veículo</button></header>
+    <header class="cabecalho-lista">
+      <h1>Veículos</h1><button id="novoCadastro" type="button">Novo veículo</button>
+    </header>
     <p id="avisoPagina" role="status" aria-live="polite"></p>
 
 
@@ -50,7 +68,7 @@
         </table>
       </div>
     </section>
-      <dialog id="modalCadastro" aria-labelledby="tituloFormulario">
+    <dialog id="modalCadastro" aria-labelledby="tituloFormulario">
       <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
       <h2 id="tituloFormulario">Cadastrar veículo</h2>
 
@@ -67,12 +85,10 @@
         <input id="modelo" name="modelo" maxlength="70" required>
 
         <label for="ano">Ano</label>
-        <input id="ano" name="ano" type="number"
-               min="1900" step="1" required>
+        <input id="ano" name="ano" type="number" min="1900" step="1" required>
 
         <label for="placa">Placa</label>
-        <input id="placa" name="placa" maxlength="8"
-               placeholder="ABC1234 ou ABC1D23" required>
+        <input id="placa" name="placa" maxlength="8" placeholder="ABC1234 ou ABC1D23" required>
 
         <label for="combustivel">Combustível</label>
         <select id="combustivel" name="combustivel" required>
@@ -88,9 +104,7 @@
         </select>
 
         <label for="quilometragem">Quilometragem atual</label>
-        <input id="quilometragem" name="quilometragem"
-               type="number" min="0" max="2147483647"
-               step="1" required>
+        <input id="quilometragem" name="quilometragem" type="number" min="0" max="2147483647" step="1" required>
 
         <label for="tipoTrajeto">Tipo de uso predominante</label>
         <select id="tipoTrajeto" name="tipoTrajeto" required>
@@ -103,14 +117,11 @@
         <label for="frequenciaUsoDiasSemana">
           Frequência de uso — dias por semana
         </label>
-        <input id="frequenciaUsoDiasSemana"
-               name="frequenciaUsoDiasSemana"
-               type="number" min="0" max="7" step="1" required>
+        <input id="frequenciaUsoDiasSemana" name="frequenciaUsoDiasSemana" type="number" min="0" max="7" step="1"
+          required>
 
         <label for="mediaKmMensal">Média de quilômetros por mês</label>
-        <input id="mediaKmMensal" name="mediaKmMensal"
-               type="number" min="0" max="2147483647"
-               step="1" required>
+        <input id="mediaKmMensal" name="mediaKmMensal" type="number" min="0" max="2147483647" step="1" required>
 
         <div class="acoes">
           <button id="salvar" type="submit" disabled>Cadastrar</button>
@@ -123,13 +134,15 @@
       <p id="mensagem" role="status" aria-live="polite"></p>
     </dialog>
     <dialog id="modalDetalhesCarro" aria-labelledby="tituloDetalhesCarro">
-      <button type="button" class="fechar-modal" data-fechar="modalDetalhesCarro" aria-label="Fechar detalhes">×</button>
+      <button type="button" class="fechar-modal" data-fechar="modalDetalhesCarro"
+        aria-label="Fechar detalhes">×</button>
       <h2 id="tituloDetalhesCarro">Informações do veículo</h2>
       <div id="conteudoDetalhesCarro" role="status" aria-live="polite"></div>
       <button type="button" data-fechar="modalDetalhesCarro">Fechar</button>
     </dialog>
     <dialog id="modalQuilometragem" aria-labelledby="tituloQuilometragem">
-      <button type="button" class="fechar-modal" data-fechar="modalQuilometragem" aria-label="Fechar quilometragem">×</button>
+      <button type="button" class="fechar-modal" data-fechar="modalQuilometragem"
+        aria-label="Fechar quilometragem">×</button>
       <h2 id="tituloQuilometragem">Atualizar quilometragem</h2>
       <p id="veiculoQuilometragem"></p>
       <p id="ultimaQuilometragem"></p>
@@ -138,12 +151,24 @@
         <input id="novaQuilometragem" type="number" min="0" max="2147483647" step="1" required>
         <label for="dataLeitura">Data e hora da leitura</label>
         <input id="dataLeitura" type="datetime-local" required>
-        <div class="acoes"><button type="submit">Salvar leitura</button><button type="button" data-fechar="modalQuilometragem">Cancelar</button></div>
+        <div class="acoes"><button type="submit">Salvar leitura</button><button type="button"
+            data-fechar="modalQuilometragem">Cancelar</button></div>
       </form>
       <p id="mensagemQuilometragem" role="status" aria-live="polite"></p>
       <h3>Histórico de quilometragem</h3>
-      <div class="tabela-container"><table><thead><tr><th>Data e hora</th><th>Quilometragem (km)</th></tr></thead><tbody id="historicoQuilometragem"></tbody></table></div>
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Data e hora</th>
+              <th>Quilometragem (km)</th>
+            </tr>
+          </thead>
+          <tbody id="historicoQuilometragem"></tbody>
+        </table>
+      </div>
     </dialog>
   </main>
 </body>
+
 </html>

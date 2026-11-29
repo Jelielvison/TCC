@@ -20,9 +20,11 @@ function validar(body) {
 }
 function tratarErro(error, res) {
   console.error("Erro nos serviços:", error.code || error.message);
-  return res.status(500).json({ mensagem: error.code === "ER_BAD_FIELD_ERROR"
-    ? "Execute o script SQL de intervalos por uso antes de utilizar este cadastro."
-    : "Não foi possível realizar a operação de serviços." });
+  return res.status(500).json({
+    mensagem: error.code === "ER_BAD_FIELD_ERROR"
+      ? "Execute o script SQL de intervalos por uso antes de utilizar este cadastro."
+      : "Não foi possível realizar a operação de serviços."
+  });
 }
 async function cadastrar(req, res) {
   const { erro, valores } = validar(req.body || {});

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,55 +8,90 @@
   <link rel="stylesheet" href="/css/dashboard.css">
   <script src="/js/modais.js" defer></script>
   <script src="/js/servicos.js" defer></script>
-<link rel="stylesheet" href="/css/navbar.css?v=20261128">
-<link rel="stylesheet" href="/css/interface.css?v=20261128">
+  <link rel="stylesheet" href="/css/navbar.css?v=20261128">
+  <link rel="stylesheet" href="/css/interface.css?v=20261128">
 </head>
-<body class="pagina-interna">
-<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html" aria-current="page">Serviços</a><a href="/manutencoes.html">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões</a><a href="/notificacoes.html">Notificações</a><a href="/pecas.html">Peças</a></nav></div></header>
 
-<main>
-  
-  <p class="pagina-legenda">GESTÃO DA OFICINA</p>
-<header class="cabecalho-lista"><h1>Serviços prestados</h1><button id="novoServico" type="button">Novo serviço</button></header>
-  <p id="avisoPagina" role="status" aria-live="polite"></p>
-  <section>
-    <h2>Serviços cadastrados</h2>
-    <form id="formBusca" class="acoes">
-      <label for="busca">Pesquisar pelo nome</label>
-      <input id="busca" type="search" maxlength="100">
-      <button type="submit">Pesquisar</button>
-      <button id="limparBusca" type="button">Limpar</button>
-    </form>
-    <p id="statusLista" role="status" aria-live="polite"></p>
-    <div class="tabela-container">
-      <table>
-        <thead><tr><th>Código</th><th>Nome do serviço</th><th>Descrição</th><th>Cidade (km)</th><th>Rural (km)</th><th>Rodovia (km)</th><th>Prazo (meses)</th><th>Ações</th></tr></thead>
-        <tbody id="listaServicos"></tbody>
-      </table>
+<body class="pagina-interna">
+  <header class="oficina-navbar">
+    <div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/"
+        aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a>
+      <nav class="oficina-navbar-links" aria-label="Navegação principal">
+        <a href="/clientes.html">Clientes</a>
+        <a href="/carros.html">Veículos</a>
+        <a href="/servicos.html" aria-current="page">Serviços</a>
+        <a href="/manutencoes.html">Manutenções</a>
+        <a href="/historico.html">Histórico</a>
+        <a href="/previsoes.html">Previsões</a>
+        <a href="/notificacoes.html">Notificações</a>
+        <a href="/pecas.html">Peças</a>
+      </nav>
     </div>
-  </section>
-  <dialog id="modalServico" aria-labelledby="tituloServico">
-    <button type="button" class="fechar-modal" data-fechar="modalServico" aria-label="Fechar formulário">×</button>
-    <h2 id="tituloServico">Cadastrar serviço</h2>
-    <form id="formServico" class="formulario">
-      <label for="nome">Nome do serviço</label>
-      <input id="nome" name="nome" maxlength="100" placeholder="Ex.: Troca de óleo" required>
-      <label for="descricao">Descrição (opcional)</label>
-      <textarea id="descricao" name="descricao" rows="5" maxlength="5000" placeholder="Descreva o serviço prestado"></textarea>
-      <h3>Intervalos para realização do serviço</h3>
-      <p>Informe valores aplicáveis ao veículo atendido. O prazo em meses é igual para todos os usos.</p>
-      <label for="intervaloKmCidade">Cidade — intervalo em km</label><input id="intervaloKmCidade" name="intervaloKmCidade" type="number" min="1" max="10000000" step="1" required>
-      <label for="intervaloKmRural">Rural / estrada de chão — intervalo em km</label><input id="intervaloKmRural" name="intervaloKmRural" type="number" min="1" max="10000000" step="1" required>
-      <label for="intervaloKmRodovia">Rodovia / BR — intervalo em km</label><input id="intervaloKmRodovia" name="intervaloKmRodovia" type="number" min="1" max="10000000" step="1" required>
-      <label for="intervaloMeses">Prazo comum em meses</label><input id="intervaloMeses" name="intervaloMeses" type="number" min="1" max="1200" step="1" required>
-      <label for="fonteIntervalos">Fonte dos intervalos (opcional)</label><input id="fonteIntervalos" maxlength="255" placeholder="Ex.: referência técnica utilizada pela oficina">
-      <div class="acoes">
-        <button id="salvarServico" type="submit">Cadastrar</button>
-        <button type="button" data-fechar="modalServico">Cancelar</button>
+  </header>
+
+  <main>
+
+    <p class="pagina-legenda">GESTÃO DA OFICINA</p>
+    <header class="cabecalho-lista">
+      <h1>Serviços prestados</h1><button id="novoServico" type="button">Novo serviço</button>
+    </header>
+    <p id="avisoPagina" role="status" aria-live="polite"></p>
+    <section>
+      <h2>Serviços cadastrados</h2>
+      <form id="formBusca" class="acoes">
+        <label for="busca">Pesquisar pelo nome</label>
+        <input id="busca" type="search" maxlength="100">
+        <button type="submit">Pesquisar</button>
+        <button id="limparBusca" type="button">Limpar</button>
+      </form>
+      <p id="statusLista" role="status" aria-live="polite"></p>
+      <div class="tabela-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Nome do serviço</th>
+              <th>Descrição</th>
+              <th>Cidade (km)</th>
+              <th>Rural (km)</th>
+              <th>Rodovia (km)</th>
+              <th>Prazo (meses)</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaServicos"></tbody>
+        </table>
       </div>
-    </form>
-    <p id="mensagemServico" role="status" aria-live="polite"></p>
-  </dialog>
-</main>
+    </section>
+    <dialog id="modalServico" aria-labelledby="tituloServico">
+      <button type="button" class="fechar-modal" data-fechar="modalServico" aria-label="Fechar formulário">×</button>
+      <h2 id="tituloServico">Cadastrar serviço</h2>
+      <form id="formServico" class="formulario">
+        <label for="nome">Nome do serviço</label>
+        <input id="nome" name="nome" maxlength="100" placeholder="Ex.: Troca de óleo" required>
+        <label for="descricao">Descrição (opcional)</label>
+        <textarea id="descricao" name="descricao" rows="5" maxlength="5000"
+          placeholder="Descreva o serviço prestado"></textarea>
+        <h3>Intervalos para realização do serviço</h3>
+        <p>Informe valores aplicáveis ao veículo atendido. O prazo em meses é igual para todos os usos.</p>
+        <label for="intervaloKmCidade">Cidade — intervalo em km</label><input id="intervaloKmCidade"
+          name="intervaloKmCidade" type="number" min="1" max="10000000" step="1" required>
+        <label for="intervaloKmRural">Rural / estrada de chão — intervalo em km</label><input id="intervaloKmRural"
+          name="intervaloKmRural" type="number" min="1" max="10000000" step="1" required>
+        <label for="intervaloKmRodovia">Rodovia / BR — intervalo em km</label><input id="intervaloKmRodovia"
+          name="intervaloKmRodovia" type="number" min="1" max="10000000" step="1" required>
+        <label for="intervaloMeses">Prazo comum em meses</label><input id="intervaloMeses" name="intervaloMeses"
+          type="number" min="1" max="1200" step="1" required>
+        <label for="fonteIntervalos">Fonte dos intervalos (opcional)</label><input id="fonteIntervalos" maxlength="255"
+          placeholder="Ex.: referência técnica utilizada pela oficina">
+        <div class="acoes">
+          <button id="salvarServico" type="submit">Cadastrar</button>
+          <button type="button" data-fechar="modalServico">Cancelar</button>
+        </div>
+      </form>
+      <p id="mensagemServico" role="status" aria-live="polite"></p>
+    </dialog>
+  </main>
 </body>
+
 </html>

@@ -1,22 +1,77 @@
 /* Ajustes restritos à página de clientes. */
-body.pagina-interna main {max-width:1480px;}
-body.pagina-interna main>section {padding:22px;}
-body.pagina-interna .tabela-container {overflow-x:auto;}
-body.pagina-interna .tabela-container table {width:100%;min-width:1280px;table-layout:auto;}
+body.pagina-interna main {
+    max-width: 1480px;
+}
+
+body.pagina-interna main>section {
+    padding: 22px;
+}
+
+body.pagina-interna .tabela-container {
+    overflow-x: auto;
+}
+
+body.pagina-interna .tabela-container table {
+    width: 100%;
+    min-width: 1280px;
+    table-layout: auto;
+}
+
 body.pagina-interna .tabela-container th,
-body.pagina-interna .tabela-container td {padding:16px 14px;vertical-align:middle;word-break:normal;overflow-wrap:normal;}
-body.pagina-interna .tabela-container th {white-space:nowrap;}
+body.pagina-interna .tabela-container td {
+    padding: 16px 14px;
+    vertical-align: middle;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+body.pagina-interna .tabela-container th {
+    white-space: nowrap;
+}
+
 body.pagina-interna .tabela-container th:nth-child(1),
-body.pagina-interna .tabela-container td:nth-child(1) {min-width:200px;white-space:nowrap;}
+body.pagina-interna .tabela-container td:nth-child(1) {
+    min-width: 200px;
+    white-space: nowrap;
+}
+
 body.pagina-interna .tabela-container th:nth-child(2),
-body.pagina-interna .tabela-container td:nth-child(2) {min-width:130px;white-space:nowrap;}
+body.pagina-interna .tabela-container td:nth-child(2) {
+    min-width: 130px;
+    white-space: nowrap;
+}
+
 body.pagina-interna .tabela-container th:nth-child(3),
-body.pagina-interna .tabela-container td:nth-child(3) {min-width:140px;white-space:nowrap;}
+body.pagina-interna .tabela-container td:nth-child(3) {
+    min-width: 140px;
+    white-space: nowrap;
+}
+
 body.pagina-interna .tabela-container th:nth-child(4),
-body.pagina-interna .tabela-container td:nth-child(4) {min-width:260px;white-space:nowrap;}
+body.pagina-interna .tabela-container td:nth-child(4) {
+    min-width: 260px;
+    white-space: nowrap;
+}
+
 body.pagina-interna .tabela-container th:nth-child(5),
-body.pagina-interna .tabela-container td:nth-child(5) {min-width:350px;white-space:normal;}
+body.pagina-interna .tabela-container td:nth-child(5) {
+    min-width: 350px;
+    white-space: normal;
+}
+
 body.pagina-interna .tabela-container th:last-child,
-body.pagina-interna .tabela-container td:last-child {min-width:180px;white-space:nowrap;}
-body.pagina-interna .tabela-container td:last-child button {display:inline-block;margin:3px;}
-@media(max-width:600px){body.pagina-interna main>section{padding:16px;}}
+body.pagina-interna .tabela-container td:last-child {
+    min-width: 180px;
+    white-space: nowrap;
+}
+
+body.pagina-interna .tabela-container td:last-child button {
+    display: inline-block;
+    margin: 3px;
+}
+
+@media(max-width:600px) {
+    body.pagina-interna main>section {
+        padding: 16px;
+    }
+}

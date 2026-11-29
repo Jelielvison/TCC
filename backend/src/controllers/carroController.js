@@ -437,7 +437,8 @@ async function historicoQuilometragem(req, res) {
   }
 }
 
-module.exports = { excluir,
+module.exports = {
+  excluir,
   cadastrar,
   listar,
   buscarPorId,

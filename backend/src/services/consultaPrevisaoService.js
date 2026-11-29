@@ -1,10 +1,10 @@
 const pool = require("../config/database");
 const { calcularPrevisao } = require("./previsaoService");
 async function consultarPrevisoes(executor = pool, id) {
-    const [relogio] = await executor.query("SELECT DATE_FORMAT(CURRENT_DATE(), '%Y-%m-%d') AS hoje");
-    // Seleciona os serviços já realizados ou associados a planos antigos.
-    // Os intervalos antigos dos planos não participam do novo cálculo.
-    const [registros] = await executor.execute(`SELECT pares.idCarro, pares.idServico,
+  const [relogio] = await executor.query("SELECT DATE_FORMAT(CURRENT_DATE(), '%Y-%m-%d') AS hoje");
+  // Seleciona os serviços já realizados ou associados a planos antigos.
+  // Os intervalos antigos dos planos não participam do novo cálculo.
+  const [registros] = await executor.execute(`SELECT pares.idCarro, pares.idServico,
       ca.placa, ca.modelo, ca.quilometragem, ca.mediaKmMensal, ca.tipoTrajeto,
       ca.frequenciaUsoDiasSemana, ca.Cliente_idCliente AS idCliente, cl.telefone, cl.email, cl.nome AS nomeCliente, s.nome AS nomeServico,
       s.intervaloKmCidade, s.intervaloKmRural, s.intervaloKmRodovia,
@@ -33,6 +33,6 @@ async function consultarPrevisoes(executor = pool, id) {
       LEFT JOIN Manutencao m ON m.idManutencao = ms.Manutencao_idManutencao
       ${id !== undefined ? "WHERE pares.idCarro = ?" : ""}
       ORDER BY ca.placa, s.nome`, id !== undefined ? [Number(id)] : []);
-    return { dataCalculo: relogio[0].hoje, previsoes: registros.map(p => calcularPrevisao(p, relogio[0].hoje)) };
+  return { dataCalculo: relogio[0].hoje, previsoes: registros.map(p => calcularPrevisao(p, relogio[0].hoje)) };
 }
 module.exports = { consultarPrevisoes };

@@ -1,18 +1,71 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fornecedores | Oficina</title><link rel="stylesheet" href="/css/dashboard.css"><script src="/js/modais.js" defer></script><script src="/js/fornecedores.js" defer></script><link rel="stylesheet" href="/css/navbar.css?v=20261128">
-<link rel="stylesheet" href="/css/interface.css?v=20261128">
-</head><body class="pagina-interna">
-<header class="oficina-navbar"><div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/" aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a><nav class="oficina-navbar-links" aria-label="Navegação principal"><a href="/clientes.html">Clientes</a><a href="/carros.html">Veículos</a><a href="/servicos.html">Serviços</a><a href="/manutencoes.html">Manutenções</a><a href="/historico.html">Histórico</a><a href="/previsoes.html">Previsões</a><a href="/notificacoes.html">Notificações</a><a href="/pecas.html">Peças</a></nav></div></header>
-<main>
+<!DOCTYPE html>
+<html lang="pt-BR">
 
-<p class="pagina-legenda">GESTÃO DA OFICINA</p>
-<header class="cabecalho-lista"><h1>Fornecedores</h1><button id="novaFornecedor" type="button">Novo fornecedor</button></header>
-<p>Cadastre as lojas que fornecem peças para a oficina.</p><p id="aviso" role="status" aria-live="polite"></p>
-<section class="painel-cadastro" aria-label="Consulta de cadastros"><form id="formBusca" class="acoes"><label for="busca">Nome da fornecedor</label><input id="busca" maxlength="100"><button>Pesquisar</button></form>
-<div class="tabela-container"><table><thead><tr><th>Nome da loja</th><th>E-mail</th><th>Telefone</th><th>Ações</th></tr></thead><tbody id="listaFornecedores"></tbody></table></div>
-</section>
-<dialog id="modalFornecedor" aria-labelledby="tituloFornecedor"><button class="fechar-modal" type="button" data-fechar="modalFornecedor" aria-label="Fechar">×</button><h2 id="tituloFornecedor">Cadastrar fornecedor</h2><form id="formFornecedor" class="formulario">
-<label for="nomeLoja">Nome da loja</label><input id="nomeLoja" maxlength="100" required>
-<label for="email">E-mail</label><input id="email" type="email" maxlength="100">
-<label for="telefone">Telefone</label><input id="telefone" maxlength="20">
-<div class="acoes"><button type="submit">Salvar</button><button type="button" data-fechar="modalFornecedor">Cancelar</button></div><p id="mensagemFornecedor" role="status" aria-live="polite"></p></form></dialog>
-</main></body></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fornecedores | Oficina</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/modais.js" defer></script>
+    <script src="/js/fornecedores.js" defer></script>
+    <link rel="stylesheet" href="/css/navbar.css?v=20261128">
+    <link rel="stylesheet" href="/css/interface.css?v=20261128">
+</head>
+
+<body class="pagina-interna">
+    <header class="oficina-navbar">
+        <div class="oficina-navbar-conteudo"><a class="oficina-navbar-marca" href="/"
+                aria-label="JM Moura — página inicial">JM Moura<span>Mecânica Automotiva</span></a>
+            <nav class="oficina-navbar-links" aria-label="Navegação principal">
+                <a href="/clientes.html">Clientes</a>
+                <a href="/carros.html">Veículos</a>
+                <a href="/servicos.html">Serviços</a>
+                <a href="/manutencoes.html">Manutenções</a>
+                <a href="/historico.html">Histórico</a>
+                <a href="/previsoes.html">Previsões</a>
+                <a href="/notificacoes.html">Notificações</a>
+                <a href="/pecas.html">Peças</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+
+        <p class="pagina-legenda">GESTÃO DA OFICINA</p>
+        <header class="cabecalho-lista">
+            <h1>Fornecedores</h1><button id="novaFornecedor" type="button">Novo fornecedor</button>
+        </header>
+        <p>Cadastre as lojas que fornecem peças para a oficina.</p>
+        <p id="aviso" role="status" aria-live="polite"></p>
+        <section class="painel-cadastro" aria-label="Consulta de cadastros">
+            <form id="formBusca" class="acoes"><label for="busca">Nome da fornecedor</label><input id="busca"
+                    maxlength="100"><button>Pesquisar</button></form>
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome da loja</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaFornecedores"></tbody>
+                </table>
+            </div>
+        </section>
+        <dialog id="modalFornecedor" aria-labelledby="tituloFornecedor"><button class="fechar-modal" type="button"
+                data-fechar="modalFornecedor" aria-label="Fechar">×</button>
+            <h2 id="tituloFornecedor">Cadastrar fornecedor</h2>
+            <form id="formFornecedor" class="formulario">
+                <label for="nomeLoja">Nome da loja</label><input id="nomeLoja" maxlength="100" required>
+                <label for="email">E-mail</label><input id="email" type="email" maxlength="100">
+                <label for="telefone">Telefone</label><input id="telefone" maxlength="20">
+                <div class="acoes"><button type="submit">Salvar</button><button type="button"
+                        data-fechar="modalFornecedor">Cancelar</button></div>
+                <p id="mensagemFornecedor" role="status" aria-live="polite"></p>
+            </form>
+        </dialog>
+    </main>
+</body>
+
+</html>
