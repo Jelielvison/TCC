@@ -6,7 +6,8 @@
   <title>Histórico | Oficina</title>
   <link rel="stylesheet" href="/css/dashboard.css">
   <script src="/js/modais.js" defer></script>
-  <script src="/js/historico.js?v=popup-20261128" defer></script>
+  <script src="/js/relatorioManutencao.js?v=20261129" defer></script>
+  <script src="/js/historico.js?v=pdf-20261129" defer></script>
 <link rel="stylesheet" href="/css/navbar.css?v=20261128">
 <link rel="stylesheet" href="/css/interface.css?v=20261128">
 </head>
@@ -31,9 +32,11 @@
           Mostrar somente manutenções finalizadas
         </label>
 
-        <button id="consultar" type="submit" disabled>
-          Consultar histórico
-        </button>
+        <div class="acoes">
+          <button id="consultar" type="submit" disabled>Consultar histórico</button>
+          <button id="gerarPdf" type="button" disabled>Gerar PDF do veículo</button>
+        </div>
+        <p style="font-size:13px;color:#64748b;margin:0">O PDF reúne todas as manutenções finalizadas do veículo selecionado. Na tela de impressão, escolha Salvar como PDF.</p>
       </form>
 
       <p id="mensagem" role="status" aria-live="polite"></p>

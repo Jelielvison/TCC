@@ -1,0 +1,29 @@
+/* Apenas os diálogos de consulta recebem estes ajustes. */
+dialog.popup-informativo {width:min(880px,calc(100% - 32px));max-height:90dvh;border:1px solid #dce3ed;border-radius:18px;padding:28px;background:#fff;color:#1f2937;box-shadow:0 28px 90px #0f172a45;font-family:Arial,sans-serif;line-height:1.55;}
+dialog.popup-informativo::backdrop {background:rgb(15 23 42 / 65%);backdrop-filter:blur(3px);}
+dialog.popup-informativo>h2 {font-size:23px;line-height:1.3;margin:0 0 24px;padding:0 46px 18px 0;border-bottom:1px solid #e2e8f0;color:#0f172a;}
+dialog.popup-informativo .fechar-modal {float:right;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;margin:-2px -2px 0 10px;border-radius:10px;background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;font-size:25px;line-height:1;}
+dialog.popup-informativo .fechar-modal:hover {background:#e2e8f0;color:#0f172a;}
+.popup-informacoes {overflow-wrap:anywhere;}
+.popup-informacoes>dl {display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1.35fr);column-gap:24px;row-gap:0;margin:0 0 24px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:6px 18px;}
+.popup-informacoes>dl>dt {font-size:13px!important;font-weight:600!important;color:#64748b;padding:13px 0;border-bottom:1px solid #e2e8f0;align-self:stretch;}
+.popup-informacoes>dl>dd {margin:0!important;padding:13px 0;border-bottom:1px solid #e2e8f0;font-size:14px;font-weight:500;color:#0f172a;white-space:pre-wrap;}
+.popup-informacoes>dl>dt:nth-last-child(2),.popup-informacoes>dl>dd:last-child {border-bottom:0;}
+.popup-informacoes>.popup-campo {display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1.35fr);gap:24px;margin:0;padding:13px 16px;border-bottom:1px solid #e2e8f0;background:#f8fafc;}
+.popup-rotulo {color:#64748b;font-size:13px;font-weight:600;}
+.popup-valor {font-size:14px;font-weight:500;color:#0f172a;white-space:pre-wrap;}
+.popup-informacoes h3 {font-size:16px;margin:26px 0 12px;color:#1e40af;}
+.popup-informacoes>ul {list-style:none;padding:0;margin:0 0 20px;display:grid;gap:12px;}
+.popup-informacoes>ul>li {padding:16px;border:1px solid #dce3ed;border-left:4px solid #2563eb;border-radius:10px;background:#fff;line-height:1.8;font-size:14px;overflow-wrap:anywhere;}
+dialog.popup-informativo table {font-size:13px;margin-top:12px;}
+dialog.popup-informativo th {color:#475569;background:#f1f5f9;}
+dialog.popup-informativo th,dialog.popup-informativo td {padding:12px;border-bottom:1px solid #e2e8f0;}
+dialog.popup-informativo>.popup-informacoes {margin-bottom:24px;}
+dialog.popup-informativo>button[data-fechar]:not(.fechar-modal) {display:block;margin:24px 0 0 auto;padding:11px 24px;border-radius:9px;background:#1d4ed8;color:#fff;}
+dialog.popup-informativo #formContato {padding-top:24px;margin-top:24px;border-top:1px solid #e2e8f0;}
+dialog.popup-informativo #textoMensagem {background:#f8fafc;min-height:210px;line-height:1.65;}
+dialog.popup-informativo #dadosContato {max-height:340px;overflow-y:auto;border-radius:10px;border:1px solid #e2e8f0;}
+dialog.popup-informativo #rotuloConfirmacao {padding:14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;font-size:14px;}
+dialog.popup-informativo a:focus-visible,dialog.popup-informativo button:focus-visible {outline:3px solid #60a5fa;outline-offset:3px;}
+@media(max-width:600px){dialog.popup-informativo{width:calc(100% - 20px);max-height:92dvh;padding:20px 16px;border-radius:14px;}dialog.popup-informativo>h2{font-size:20px;padding-right:44px;}.popup-informacoes>dl{display:block;padding:14px 16px;}.popup-informacoes>dl>dt{padding:0 0 4px;border:0;}.popup-informacoes>dl>dd{padding:0 0 14px;margin-bottom:14px!important;}.popup-informacoes>dl>dd:last-child{padding-bottom:0;margin-bottom:0!important;}.popup-informacoes>.popup-campo{grid-template-columns:1fr;gap:4px;padding:12px 14px;}.popup-informacoes>ul>li{padding:12px;}dialog.popup-informativo table{min-width:540px;}dialog.popup-informativo>button[data-fechar]:not(.fechar-modal){width:100%;}dialog.popup-informativo #dadosContato{max-height:260px;}}
+@media(prefers-reduced-motion:no-preference){dialog.popup-informativo[open]{animation:popup-aparecer .16s ease-out;}@keyframes popup-aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}

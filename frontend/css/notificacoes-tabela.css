@@ -1,0 +1,25 @@
+/* Distribuição de colunas exclusiva da listagem de notificações. */
+.pagina-interna .tabela-container {overflow-x:auto;}
+.pagina-interna .tabela-container table {width:100%;min-width:1120px;table-layout:fixed;}
+.pagina-interna .tabela-container th,
+.pagina-interna .tabela-container td {word-break:normal;overflow-wrap:normal;vertical-align:middle;}
+.pagina-interna .tabela-container th:nth-child(1) {width:12%;}
+.pagina-interna .tabela-container th:nth-child(2) {width:15%;}
+.pagina-interna .tabela-container th:nth-child(3) {width:28%;}
+.pagina-interna .tabela-container td:nth-child(3) {white-space:normal;overflow-wrap:anywhere;}
+.pagina-interna .tabela-container th:nth-child(4) {width:13%;}
+.pagina-interna .tabela-container th:nth-child(5) {width:12%;}
+.pagina-interna .tabela-container th:nth-child(6) {width:10%;}
+.pagina-interna .tabela-container th:nth-child(7) {width:10%;}
+.pagina-interna .tabela-container th:nth-child(4),
+.pagina-interna .tabela-container th:nth-child(5),
+.pagina-interna .tabela-container td:nth-child(4),
+.pagina-interna .tabela-container td:nth-child(5) {white-space:nowrap;}
+/* Um motivo longo amplia a tabela e usa a rolagem em vez de sobrepor colunas. */
+.pagina-interna .tabela-container table {table-layout:auto;}
+.pagina-interna .tabela-container th:nth-child(4),
+.pagina-interna .tabela-container td:nth-child(4) {min-width:135px;}
+.pagina-interna .tabela-container th:nth-child(5),
+.pagina-interna .tabela-container td:nth-child(5) {min-width:145px;}
+.pagina-interna .tabela-container th:nth-child(6) {white-space:normal;min-width:115px;}
+.contato-segunda-linha {white-space:nowrap;}

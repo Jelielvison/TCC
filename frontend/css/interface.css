@@ -46,3 +46,7 @@ legend {font-weight:700;color:#334155;padding:0 8px;}
 #statusLista,#resumoSituacoes {color:#64748b;font-size:14px;}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {outline:3px solid #60a5fa;outline-offset:3px;}
 @media(max-width:600px){main{padding:24px 16px;}.pagina-interna main>section,.pagina-interna main>.painel-cadastro{padding:16px;}dialog{padding:18px;}.acoes{align-items:stretch;}.acoes input,.acoes select{width:100%;flex-basis:100%;}h1{font-size:25px;}table{min-width:650px;}}
+
+/* Mesma largura de conteúdo em todas as páginas, incluindo o painel. */
+body main {width:100%;max-width:1480px;margin:0 auto;}
+.oficina-navbar-conteudo {width:100%;max-width:1480px;margin:0 auto;}

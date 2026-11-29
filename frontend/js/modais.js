@@ -26,3 +26,47 @@ function configurarModal(id, bloqueado) {
     fechar() { if (dialogo.open) dialogo.close(); }
   };
 }
+
+// Aparência compartilhada dos pop-ups de consulta, sem alterar os formulários.
+(function prepararPopupsInformativos() {
+  const estilo = document.createElement('link');
+  estilo.rel = 'stylesheet';
+  estilo.href = '/css/popups-informacoes.css?v=20261129';
+  document.head.appendChild(estilo);
+  const consultas = [
+    ['modalDetalhesCarro', 'conteudoDetalhesCarro'],
+    ['modalDetalhesManutencao', 'conteudoDetalhesManutencao'],
+    ['detalhes', 'conteudoDetalhes'],
+    ['modalPrevisao', 'detalhesPrevisao'],
+    ['modalContato', 'dadosContato'],
+    ['modalQuilometragem', null]
+  ];
+  for (const [id, conteudoId] of consultas) {
+    const dialogo = document.getElementById(id);
+    if (!dialogo) continue;
+    dialogo.classList.add('popup-informativo');
+    const conteudo = conteudoId && document.getElementById(conteudoId);
+    if (!conteudo) continue;
+    conteudo.classList.add('popup-informacoes');
+    const organizar = () => {
+      for (const p of conteudo.querySelectorAll(':scope > p')) {
+        if (p.childElementCount || p.classList.contains('popup-campo')) continue;
+        const texto = p.textContent;
+        const separador = texto.indexOf(':');
+        if (separador < 1 || separador > 65) continue;
+        const rotulo = document.createElement('span');
+        const valor = document.createElement('span');
+        rotulo.className = 'popup-rotulo';
+        valor.className = 'popup-valor';
+        rotulo.textContent = texto.slice(0, separador);
+        valor.textContent = texto.slice(separador + 1).trim() || 'Não informado';
+        p.classList.add('popup-campo');
+        p.replaceChildren(rotulo, valor);
+      }
+    };
+    // O conteúdo chega depois da consulta à API. Apenas textos são reorganizados.
+    const observador = new MutationObserver(organizar);
+    observador.observe(conteudo, {childList: true, subtree: true});
+    organizar();
+  }
+})();

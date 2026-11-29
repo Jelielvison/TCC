@@ -27,6 +27,7 @@ function dataFormatada(valor) {
 
 async function requisicao(url) {
   const resposta = await fetch(url);
+  if (!(resposta.headers.get("content-type") || "").includes("application/json")) throw new Error("A API não foi carregada. Confira o backend e reinicie o servidor.");
   const dados = await resposta.json();
 
   if (!resposta.ok) {
@@ -245,4 +246,51 @@ async function iniciar() {
   }
 }
 
+let gerandoPdf = false;
+function atualizarBotaoPdf() {
+  elemento("gerarPdf").disabled = gerandoPdf || !elemento("veiculo").value;
+}
+elemento("veiculo").addEventListener("change", atualizarBotaoPdf);
+elemento("gerarPdf").addEventListener("click", async () => {
+  const idCarro = elemento("veiculo").value;
+  if (!idCarro || gerandoPdf) return;
+  // Abre na ação do usuário, antes das consultas, para evitar bloqueio de pop-up.
+  const janela = window.open("about:blank", "_blank");
+  if (!janela) {
+    elemento("mensagem").textContent = "Permita pop-ups para este site e clique novamente em Gerar PDF."; return;
+  }
+  janela.opener = null;
+  janela.document.title = "Preparando relatório";
+  janela.document.body.textContent = "Carregando o histórico completo do veículo...";
+  gerandoPdf = true; atualizarBotaoPdf();
+  elemento("veiculo").disabled = true;
+  elemento("mensagem").textContent = "Preparando o relatório...";
+  try {
+    const [carro, registros] = await Promise.all([
+      requisicao(`/api/carros/${idCarro}`),
+      requisicao(`/api/manutencoes/carro/${idCarro}`)
+    ]);
+    const finalizadas = registros.filter(r => r.status === "finalizado");
+    if (!finalizadas.length) throw new Error("Este veículo não possui manutenções finalizadas para o relatório.");
+    const detalhes = [];
+    // Limita as consultas simultâneas para não sobrecarregar o banco.
+    for (let i = 0; i < finalizadas.length; i += 4) {
+      if (janela.closed) throw new Error("A janela do relatório foi fechada. Gere novamente quando desejar.");
+      detalhes.push(...await Promise.all(finalizadas.slice(i, i + 4).map(r => requisicao(`/api/manutencoes/${r.idManutencao}`))));
+    }
+    if (detalhes.some(r => r.status !== "finalizado")) throw new Error("O histórico mudou durante a consulta. Atualize e gere novamente.");
+    if (janela.closed) throw new Error("A janela do relatório foi fechada.");
+    const html = RelatorioManutencao.gerarHtml(carro, detalhes);
+    janela.document.open(); janela.document.write(html); janela.document.close();
+    janela.document.getElementById("imprimirRelatorio").addEventListener("click", () => janela.print());
+    janela.document.getElementById("fecharRelatorio").addEventListener("click", () => janela.close());
+    janela.focus();
+    elemento("mensagem").textContent = "Relatório aberto. Clique em Imprimir / Salvar PDF e escolha Salvar como PDF.";
+  } catch (error) {
+    elemento("mensagem").textContent = error.message;
+    if (!janela.closed) janela.document.body.textContent = `Não foi possível gerar o relatório: ${error.message}. Feche esta aba e tente novamente.`;
+  } finally {
+    gerandoPdf = false; elemento("veiculo").disabled = false; atualizarBotaoPdf();
+  }
+});
 iniciar();
