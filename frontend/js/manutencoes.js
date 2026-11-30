@@ -493,6 +493,11 @@ elemento("formFiltro").addEventListener("submit", (event) => {
 });
 
 async function iniciar() {
+  const statusSolicitado = new URLSearchParams(location.search).get("status");
+  const filtro = elemento("filtroStatus");
+  if (Array.from(filtro.options).some(opcao => opcao.value === statusSolicitado)) {
+    filtro.value = statusSolicitado;
+  }
   elemento("dataManutencao").value = hojeLocal();
 
   try {
@@ -510,7 +515,11 @@ async function iniciar() {
   await carregarManutencoes();
 }
 
-iniciar();
+iniciar().then(() => {
+  if (new URLSearchParams(location.search).get("acao") === "nova") {
+    elemento("novoCadastro").click();
+  }
+});
 const modalCadastro = configurarModal("modalCadastro", () => ocupado);
 const modalConclusao = configurarModal("painelConclusao", () => ocupado);
 elemento("novoCadastro").addEventListener("click", async () => {
