@@ -6,67 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Serviços | Oficina</title>
   <link rel="stylesheet" href="/css/dashboard.css">
-  <script src="/js/modais.js" defer></script>
+  <script src="/js/modais.js?v=2" defer></script>
   <script src="/js/servicos.js" defer></script>
   <link rel="stylesheet" href="/css/navbar.css?v=20261128">
   <link rel="stylesheet" href="/css/interface.css?v=20261128">
-  <link rel="stylesheet" href="/css/oficina.css">
+<link rel="stylesheet" href="/css/oficina.css">
   <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
   <a class="skip" href="#principal">Pular para o conteúdo</a>
-  <header class="sidebar"><a class="brand" href="/"><b aria-hidden="true">JM</b><span>JM Moura<small>Mecânica
-          Automotiva</small></span></a>
-    <button type="button" id="menu-toggle" aria-controls="menu-oficina" aria-expanded="false">Menu <svg class="icon"
-        aria-hidden="true" focusable="false">
-        <use href="/assets/icons.svg#Menu"></use>
-      </svg></button>
-    <nav id="menu-oficina" aria-label="Navegação principal">
-      <div class="nav-group">
-        <p>Operação</p>
-        <a href="/"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#LayoutDashboard"></use>
-          </svg>Visão geral</a>
-        <a href="/manutencoes.html"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#Wrench"></use>
-          </svg>Manutenções</a>
-        <a href="/historico.html"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#History"></use>
-          </svg>Histórico</a>
-        <a href="/previsoes.html"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#CalendarClock"></use>
-          </svg>Previsões</a>
-        <a href="/notificacoes.html"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#Bell"></use>
-          </svg>Notificações</a>
-      </div>
-      <div class="nav-group">
-        <p>Cadastros</p>
-        <a href="/clientes.html"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#Users"></use>
-          </svg>Clientes</a>
-        <a href="/carros.html"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#CarFront"></use>
-          </svg>Veículos</a>
-        <a href="/servicos.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#Settings2"></use>
-          </svg>Serviços</a>
-        <a href="/pecas.html"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#Package"></use>
-          </svg>Peças</a>
-        <a href="/fornecedores.html"><svg class="icon" aria-hidden="true" focusable="false">
-            <use href="/assets/icons.svg#Truck"></use>
-          </svg>Fornecedores</a>
-      </div>
-    </nav>
-  </header>
-  <div class="toolbar"><span>Oficina <svg class="icon" aria-hidden="true" focusable="false">
-        <use href="/assets/icons.svg#ChevronRight"></use>
-      </svg> <strong>Serviços</strong></span><span><time id="hoje"></time><a href="/notificacoes.html"
-        aria-label="Abrir notificações"><svg class="icon" aria-hidden="true" focusable="false">
-          <use href="/assets/icons.svg#Bell"></use>
-        </svg></a></span></div>
+  <header class="sidebar"><a class="brand" href="/"><b aria-hidden="true">JM</b><span>JM Moura<small>Mecânica Automotiva</small></span></a>
+  <button type="button" id="menu-toggle" aria-controls="menu-oficina" aria-expanded="false">Menu <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Menu"></use></svg></button>
+  <nav id="menu-oficina" aria-label="Navegação principal"><div class="nav-group"><p>Operação</p>
+      <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#LayoutDashboard"></use></svg>Visão geral</a>
+      <a href="/manutencoes.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Wrench"></use></svg>Manutenções</a>
+      <a href="/historico.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#History"></use></svg>Histórico</a>
+      <a href="/previsoes.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#CalendarClock"></use></svg>Previsões</a>
+      <a href="/notificacoes.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Bell"></use></svg>Notificações</a></div>
+    <div class="nav-group"><p>Cadastros</p>
+      <a href="/clientes.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Users"></use></svg>Clientes</a>
+      <a href="/carros.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#CarFront"></use></svg>Veículos</a>
+      <a href="/servicos.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Settings2"></use></svg>Serviços</a>
+      <a href="/pecas.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Package"></use></svg>Peças</a>
+      <a href="/fornecedores.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Truck"></use></svg>Fornecedores</a></div></nav></header>
+  <div class="toolbar"><span>Oficina <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ChevronRight"></use></svg> <strong>Serviços</strong></span><span><time id="hoje"></time><a href="/notificacoes.html" aria-label="Abrir notificações"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Bell"></use></svg></a></span></div>
 
   <main id="principal">
 
@@ -103,33 +68,25 @@
       </div>
     </section>
     <dialog id="modalServico" aria-labelledby="tituloServico">
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#Settings2"></use></svg></span><h2 id="tituloServico" tabindex="-1">Cadastrar serviço</h2>
       <button type="button" class="fechar-modal" data-fechar="modalServico" aria-label="Fechar formulário">×</button>
-      <h2 id="tituloServico">Cadastrar serviço</h2>
-      <form id="formServico" class="formulario">
-        <label for="nome">Nome do serviço</label>
+      </header><form id="formServico" class="formulario">
+        <div class="modal-body modal-grid"><div class="modal-field"><label for="nome">Nome do serviço</label>
         <input id="nome" name="nome" maxlength="100" placeholder="Ex.: Troca de óleo" required>
-        <label for="descricao">Descrição (opcional)</label>
-        <textarea id="descricao" name="descricao" rows="5" maxlength="5000"
-          placeholder="Descreva o serviço prestado"></textarea>
-        <h3>Intervalos para realização do serviço</h3>
+        </div><div class="modal-field wide"><label for="descricao">Descrição (opcional)</label>
+        <textarea id="descricao" name="descricao" rows="5" maxlength="5000" placeholder="Descreva o serviço prestado"></textarea>
+        </div><h3>Intervalos para realização do serviço</h3>
         <p>Informe valores aplicáveis ao veículo atendido. O prazo em meses é igual para todos os usos.</p>
-        <label for="intervaloKmCidade">Cidade — intervalo em km</label><input id="intervaloKmCidade"
-          name="intervaloKmCidade" type="number" min="1" max="10000000" step="1" required>
-        <label for="intervaloKmRural">Rural / estrada de chão — intervalo em km</label><input id="intervaloKmRural"
-          name="intervaloKmRural" type="number" min="1" max="10000000" step="1" required>
-        <label for="intervaloKmRodovia">Rodovia / BR — intervalo em km</label><input id="intervaloKmRodovia"
-          name="intervaloKmRodovia" type="number" min="1" max="10000000" step="1" required>
-        <label for="intervaloMeses">Prazo comum em meses</label><input id="intervaloMeses" name="intervaloMeses"
-          type="number" min="1" max="1200" step="1" required>
-        <label for="fonteIntervalos">Fonte dos intervalos (opcional)</label><input id="fonteIntervalos" maxlength="255"
-          placeholder="Ex.: referência técnica utilizada pela oficina">
-        <div class="acoes">
-          <button id="salvarServico" type="submit">Cadastrar</button>
+        <div class="modal-field"><label for="intervaloKmCidade">Cidade — intervalo em km</label><input id="intervaloKmCidade" name="intervaloKmCidade" type="number" min="1" max="10000000" step="1" required>
+        </div><div class="modal-field"><label for="intervaloKmRural">Rural / estrada de chão — intervalo em km</label><input id="intervaloKmRural" name="intervaloKmRural" type="number" min="1" max="10000000" step="1" required>
+        </div><div class="modal-field"><label for="intervaloKmRodovia">Rodovia / BR — intervalo em km</label><input id="intervaloKmRodovia" name="intervaloKmRodovia" type="number" min="1" max="10000000" step="1" required>
+        </div><div class="modal-field"><label for="intervaloMeses">Prazo comum em meses</label><input id="intervaloMeses" name="intervaloMeses" type="number" min="1" max="1200" step="1" required>
+        </div><div class="modal-field wide"><label for="fonteIntervalos">Fonte dos intervalos (opcional)</label><input id="fonteIntervalos" maxlength="255" placeholder="Ex.: referência técnica utilizada pela oficina">
+        </div></div><div class="modal-foot"><p id="mensagemServico" role="status" aria-live="polite"></p>
+    <div class="modal-actions"><button id="salvarServico" type="submit">Cadastrar</button>
           <button type="button" data-fechar="modalServico">Cancelar</button>
-        </div>
-      </form>
-      <p id="mensagemServico" role="status" aria-live="polite"></p>
-    </dialog>
+        </div></div></form>
+      </dialog>
   </main>
 </body>
 

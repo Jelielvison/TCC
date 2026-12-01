@@ -6,12 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Peças | Oficina</title>
     <link rel="stylesheet" href="/css/dashboard.css">
-    <script src="/js/modais.js" defer></script>
+    <script src="/js/modais.js?v=2" defer></script>
     <script src="/js/pecas.js" defer></script>
     <link rel="stylesheet" href="/css/navbar.css?v=20261128">
     <link rel="stylesheet" href="/css/interface.css?v=20261128">
 <link rel="stylesheet" href="/css/oficina.css">
   <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
@@ -57,16 +58,13 @@
                 </table>
             </div>
         </section>
-        <dialog id="modalPeca" aria-labelledby="tituloPeca"><button class="fechar-modal" type="button"
-                data-fechar="modalPeca" aria-label="Fechar">×</button>
-            <h2 id="tituloPeca">Cadastrar peça</h2>
-            <form id="formPeca" class="formulario">
-                <label for="nome">Nome</label><input id="nome" maxlength="100" required>
-                <p>Os valores são registrados nas manutenções.</p>
-                <div class="acoes"><button type="submit">Salvar</button><button type="button"
-                        data-fechar="modalPeca">Cancelar</button></div>
-                <p id="mensagemPeca" role="status" aria-live="polite"></p>
-            </form>
+        <dialog id="modalPeca" aria-labelledby="tituloPeca" class="modal-compact"><header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#Package"></use></svg></span><h2 id="tituloPeca" tabindex="-1">Cadastrar peça</h2>
+            <button class="fechar-modal" type="button" data-fechar="modalPeca" aria-label="Fechar">×</button>
+            </header><form id="formPeca" class="formulario">
+                <div class="modal-body modal-grid"><div class="modal-field"><label for="nome">Nome</label><input id="nome" maxlength="100" required>
+                </div><p>Os valores são registrados nas manutenções.</p>
+                </div><div class="modal-foot"><p id="mensagemPeca" role="status" aria-live="polite"></p>
+            <div class="modal-actions"><button type="submit">Salvar</button><button type="button" data-fechar="modalPeca">Cancelar</button></div></div></form>
         </dialog>
     </main>
 </body>

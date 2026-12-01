@@ -6,13 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clientes | Oficina</title>
   <link rel="stylesheet" href="/css/dashboard.css">
-  <script src="/js/modais.js" defer></script>
+  <script src="/js/modais.js?v=2" defer></script>
   <script src="/js/clientes.js" defer></script>
   <link rel="stylesheet" href="/css/navbar.css?v=20261128">
   <link rel="stylesheet" href="/css/interface.css?v=20261128">
   <link rel="stylesheet" href="/css/clientes-tabela.css?v=20261129">
 <link rel="stylesheet" href="/css/oficina.css">
   <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
@@ -71,60 +72,58 @@
       </div>
     </section>
     <dialog id="modalCadastro" aria-labelledby="tituloFormulario">
-      <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
-      <h2 id="tituloFormulario">Cadastrar cliente</h2>
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#Users"></use></svg></span><h2 id="tituloFormulario" tabindex="-1">Cadastrar cliente</h2>
 
-      <form id="formCliente">
-        <label for="nome">Nome</label>
+      <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
+      </header><form id="formCliente">
+        <div class="modal-body modal-grid"><div class="modal-field"><label for="nome">Nome</label>
         <input id="nome" name="nome" maxlength="100" required>
 
-        <label for="email">E-mail</label>
+        </div><div class="modal-field"><label for="email">E-mail</label>
         <input id="email" name="email" type="email" maxlength="100" required>
 
-        <label for="telefone">Telefone com DDD</label>
+        </div><div class="modal-field"><label for="telefone">Telefone com DDD</label>
         <input id="telefone" name="telefone" type="tel" maxlength="20" required>
 
-        <label for="cpf">CPF</label>
+        </div><div class="modal-field"><label for="cpf">CPF</label>
         <input id="cpf" name="cpf" inputmode="numeric" maxlength="14" required>
 
-        <h3>Endereço</h3>
+        </div><h3>Endereço</h3>
         <p>
           Opcional. Se informar um endereço, preencha logradouro,
           número, bairro, cidade e UF.
           Para remover um endereço existente, limpe todos os campos.
         </p>
 
-        <label for="cep">CEP</label>
+        <div class="modal-field"><label for="cep">CEP</label>
         <input id="cep" name="cep" inputmode="numeric" maxlength="9">
 
-        <label for="logradouro">Logradouro</label>
+        </div><div class="modal-field"><label for="logradouro">Logradouro</label>
         <input id="logradouro" name="logradouro" maxlength="150" autocomplete="address-line1">
 
-        <label for="numero">Número</label>
+        </div><div class="modal-field"><label for="numero">Número</label>
         <input id="numero" name="numero" maxlength="10" placeholder="Ex.: 500 ou S/N">
 
-        <label for="complemento">Complemento</label>
+        </div><div class="modal-field"><label for="complemento">Complemento</label>
         <input id="complemento" name="complemento" maxlength="100">
 
-        <label for="bairro">Bairro</label>
+        </div><div class="modal-field"><label for="bairro">Bairro</label>
         <input id="bairro" name="bairro" maxlength="100">
 
-        <label for="cidade">Cidade</label>
+        </div><div class="modal-field"><label for="cidade">Cidade</label>
         <input id="cidade" name="cidade" maxlength="100">
 
-        <label for="uf">UF</label>
+        </div><div class="modal-field"><label for="uf">UF</label>
         <input id="uf" name="uf" maxlength="2" placeholder="SC">
 
-        <div class="acoes">
-          <button id="salvar" type="submit">Cadastrar</button>
+        </div></div><div class="modal-foot"><p id="mensagem" role="status" aria-live="polite"></p>
+    <div class="modal-actions"><button id="salvar" type="submit">Cadastrar</button>
           <button id="cancelar" type="button" hidden>
             Cancelar edição
           </button>
-        </div>
-      </form>
+        </div></div></form>
 
-      <p id="mensagem" role="status" aria-live="polite"></p>
-    </dialog>
+      </dialog>
   </main>
 </body>
 

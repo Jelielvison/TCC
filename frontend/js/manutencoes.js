@@ -116,7 +116,7 @@ async function carregarOpcoes() {
   for (const carro of carros) {
     elemento("idCarro").add(
       new Option(
-        `${carro.placa} — ${carro.modelo} — ${carro.nomeCliente}`,
+        `${carro.placa} - ${carro.modelo} - ${carro.nomeCliente}`,
         carro.idCarro
       )
     );
@@ -419,7 +419,7 @@ async function carregarManutencoes() {
 
       const valores = [
         manutencao.idManutencao,
-        `${manutencao.placa} — ${manutencao.modelo}`,
+        `${manutencao.placa} - ${manutencao.modelo}`,
         manutencao.nomeCliente,
         formatarData(manutencao.dataManutencao),
         nomesStatus[manutencao.status] || manutencao.status,

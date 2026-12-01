@@ -76,7 +76,7 @@ function formatarEndereco(endereco) {
     endereco.bairro,
     `${endereco.cidade}/${endereco.uf}`,
     endereco.cep ? `CEP: ${endereco.cep}` : ""
-  ].filter(Boolean).join(" — ");
+  ].filter(Boolean).join(" - ");
 }
 
 async function carregarClientes() {

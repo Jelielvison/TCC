@@ -6,12 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Fornecedores | Oficina</title>
     <link rel="stylesheet" href="/css/dashboard.css">
-    <script src="/js/modais.js" defer></script>
+    <script src="/js/modais.js?v=2" defer></script>
     <script src="/js/fornecedores.js" defer></script>
     <link rel="stylesheet" href="/css/navbar.css?v=20261128">
     <link rel="stylesheet" href="/css/interface.css?v=20261128">
 <link rel="stylesheet" href="/css/oficina.css">
   <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
@@ -56,17 +57,14 @@
                 </table>
             </div>
         </section>
-        <dialog id="modalFornecedor" aria-labelledby="tituloFornecedor"><button class="fechar-modal" type="button"
-                data-fechar="modalFornecedor" aria-label="Fechar">×</button>
-            <h2 id="tituloFornecedor">Cadastrar fornecedor</h2>
-            <form id="formFornecedor" class="formulario">
-                <label for="nomeLoja">Nome da loja</label><input id="nomeLoja" maxlength="100" required>
-                <label for="email">E-mail</label><input id="email" type="email" maxlength="100">
-                <label for="telefone">Telefone</label><input id="telefone" maxlength="20">
-                <div class="acoes"><button type="submit">Salvar</button><button type="button"
-                        data-fechar="modalFornecedor">Cancelar</button></div>
-                <p id="mensagemFornecedor" role="status" aria-live="polite"></p>
-            </form>
+        <dialog id="modalFornecedor" aria-labelledby="tituloFornecedor" class="modal-compact"><header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#Truck"></use></svg></span><h2 id="tituloFornecedor" tabindex="-1">Cadastrar fornecedor</h2>
+            <button class="fechar-modal" type="button" data-fechar="modalFornecedor" aria-label="Fechar">×</button>
+            </header><form id="formFornecedor" class="formulario">
+                <div class="modal-body modal-grid"><div class="modal-field"><label for="nomeLoja">Nome da loja</label><input id="nomeLoja" maxlength="100" required>
+                </div><div class="modal-field"><label for="email">E-mail</label><input id="email" type="email" maxlength="100">
+                </div><div class="modal-field"><label for="telefone">Telefone</label><input id="telefone" maxlength="20">
+                </div></div><div class="modal-foot"><p id="mensagemFornecedor" role="status" aria-live="polite"></p>
+            <div class="modal-actions"><button type="submit">Salvar</button><button type="button" data-fechar="modalFornecedor">Cancelar</button></div></div></form>
         </dialog>
     </main>
 </body>

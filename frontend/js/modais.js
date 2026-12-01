@@ -19,9 +19,13 @@ function configurarModal(id, bloqueado) {
       if (dialogo.open) return;
       focoAnterior = document.activeElement;
       dialogo.showModal();
-      dialogo.scrollTop = 0;
-      const campo = dialogo.querySelector("input:not([disabled]), select:not([disabled])");
-      if (campo) campo.focus();
+      const corpo = dialogo.querySelector(".modal-body");
+      corpo.scrollTop = 0;
+      const primeiroCampo = corpo.querySelector("input:not([disabled]), select:not([disabled]), textarea:not([disabled])");
+      const titulo = dialogo.querySelector("h2");
+      const foco = primeiroCampo && primeiroCampo.getBoundingClientRect().bottom <= corpo.getBoundingClientRect().bottom
+        ? primeiroCampo : titulo;
+      foco.focus({ preventScroll: true });
     },
     fechar() { if (dialogo.open) dialogo.close(); }
   };
@@ -29,10 +33,6 @@ function configurarModal(id, bloqueado) {
 
 // Aparência compartilhada dos pop-ups de consulta, sem alterar os formulários.
 (function prepararPopupsInformativos() {
-  const estilo = document.createElement('link');
-  estilo.rel = 'stylesheet';
-  estilo.href = '/css/popups-informacoes.css?v=20261129';
-  document.head.appendChild(estilo);
   const consultas = [
     ['modalDetalhesCarro', 'conteudoDetalhesCarro'],
     ['modalDetalhesManutencao', 'conteudoDetalhesManutencao'],

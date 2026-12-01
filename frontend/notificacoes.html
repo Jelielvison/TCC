@@ -6,13 +6,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Notificações | Oficina</title>
     <link rel="stylesheet" href="/css/dashboard.css">
-    <script src="/js/modais.js" defer></script>
+    <script src="/js/modais.js?v=2" defer></script>
     <script src="/js/notificacoes.js?v=agrupadas-20261128" defer></script>
     <link rel="stylesheet" href="/css/navbar.css?v=20261128">
     <link rel="stylesheet" href="/css/interface.css?v=20261128">
     <link rel="stylesheet" href="/css/notificacoes-tabela.css?v=20261129">
 <link rel="stylesheet" href="/css/oficina.css">
   <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
@@ -66,24 +67,19 @@
                 </table>
             </div>
         </section>
-        <dialog id="modalContato" aria-labelledby="tituloContato"><button type="button" class="fechar-modal"
-                data-fechar="modalContato" aria-label="Fechar contato">×</button>
-            <h2 id="tituloContato">Mensagem e registro de contato</h2>
-            <div id="dadosContato"></div>
-            <form id="formContato" class="formulario">
-                <label for="textoMensagem">Mensagem para o cliente</label><textarea id="textoMensagem" rows="7"
-                    maxlength="5000" required></textarea>
-                <button id="copiar" type="button">Copiar mensagem</button>
-                <label for="observacaoContato">Observação do contato (opcional)</label><textarea id="observacaoContato"
-                    rows="3" maxlength="1000"
-                    placeholder="Ex.: contato por telefone, cliente retornará para agendar"></textarea>
-                <label id="rotuloConfirmacao"><input type="checkbox" id="confirmarContato" style="width:auto" required>
+        <dialog id="modalContato" aria-labelledby="tituloContato"><header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#Bell"></use></svg></span><h2 id="tituloContato" tabindex="-1">Mensagem e registro de contato</h2>
+            <button type="button" class="fechar-modal" data-fechar="modalContato" aria-label="Fechar contato">×</button>
+            </header><form id="formContato" class="formulario">
+                <div class="modal-body modal-grid"><div id="dadosContato"></div>
+            <div class="modal-field wide"><label for="textoMensagem">Mensagem para o cliente</label><textarea id="textoMensagem" rows="7" maxlength="5000" required></textarea>
+                </div><button id="copiar" type="button">Copiar mensagem</button>
+                <div class="modal-field wide"><label for="observacaoContato">Observação do contato (opcional)</label><textarea id="observacaoContato" rows="3" maxlength="1000" placeholder="Ex.: contato por telefone, cliente retornará para agendar"></textarea>
+                </div><label id="rotuloConfirmacao"><input type="checkbox" id="confirmarContato" style="width:auto" required>
                     Já realizei o contato com o cliente e desejo registrar.</label>
-                <div class="acoes"><button id="registrarContato" type="submit">Registrar contato
-                        realizado</button><button type="button" data-fechar="modalContato">Fechar</button></div>
-            </form>
-            <p id="mensagemContato" role="status" aria-live="polite"></p>
-        </dialog>
+                </div><div class="modal-foot"><p id="mensagemContato" role="status" aria-live="polite"></p>
+        <div class="modal-actions"><button id="registrarContato" type="submit">Registrar contato
+                        realizado</button><button type="button" data-fechar="modalContato">Fechar</button></div></div></form>
+            </dialog>
     </main>
 </body>
 

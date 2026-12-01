@@ -6,68 +6,33 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Próximas manutenções | Oficina</title>
     <link rel="stylesheet" href="/css/dashboard.css">
-    <script src="/js/modais.js" defer></script>
+    <script src="/js/modais.js?v=2" defer></script>
     <script src="/js/situacaoManutencao.js" defer></script>
     <script src="/js/previsoes.js" defer></script>
     <link rel="stylesheet" href="/css/navbar.css?v=20261128">
     <link rel="stylesheet" href="/css/interface.css?v=20261128">
-    <link rel="stylesheet" href="/css/oficina.css">
-    <script src="/js/navegacao.js" defer></script>
+<link rel="stylesheet" href="/css/oficina.css">
+  <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
     <a class="skip" href="#principal">Pular para o conteúdo</a>
-    <header class="sidebar"><a class="brand" href="/"><b aria-hidden="true">JM</b><span>JM Moura<small>Mecânica
-                    Automotiva</small></span></a>
-        <button type="button" id="menu-toggle" aria-controls="menu-oficina" aria-expanded="false">Menu <svg class="icon"
-                aria-hidden="true" focusable="false">
-                <use href="/assets/icons.svg#Menu"></use>
-            </svg></button>
-        <nav id="menu-oficina" aria-label="Navegação principal">
-            <div class="nav-group">
-                <p>Operação</p>
-                <a href="/"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#LayoutDashboard"></use>
-                    </svg>Visão geral</a>
-                <a href="/manutencoes.html"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#Wrench"></use>
-                    </svg>Manutenções</a>
-                <a href="/historico.html"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#History"></use>
-                    </svg>Histórico</a>
-                <a href="/previsoes.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#CalendarClock"></use>
-                    </svg>Previsões</a>
-                <a href="/notificacoes.html"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#Bell"></use>
-                    </svg>Notificações</a>
-            </div>
-            <div class="nav-group">
-                <p>Cadastros</p>
-                <a href="/clientes.html"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#Users"></use>
-                    </svg>Clientes</a>
-                <a href="/carros.html"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#CarFront"></use>
-                    </svg>Veículos</a>
-                <a href="/servicos.html"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#Settings2"></use>
-                    </svg>Serviços</a>
-                <a href="/pecas.html"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#Package"></use>
-                    </svg>Peças</a>
-                <a href="/fornecedores.html"><svg class="icon" aria-hidden="true" focusable="false">
-                        <use href="/assets/icons.svg#Truck"></use>
-                    </svg>Fornecedores</a>
-            </div>
-        </nav>
-    </header>
-    <div class="toolbar"><span>Oficina <svg class="icon" aria-hidden="true" focusable="false">
-                <use href="/assets/icons.svg#ChevronRight"></use>
-            </svg> <strong>Previsões</strong></span><span><time id="hoje"></time><a href="/notificacoes.html"
-                aria-label="Abrir notificações"><svg class="icon" aria-hidden="true" focusable="false">
-                    <use href="/assets/icons.svg#Bell"></use>
-                </svg></a></span></div>
+  <header class="sidebar"><a class="brand" href="/"><b aria-hidden="true">JM</b><span>JM Moura<small>Mecânica Automotiva</small></span></a>
+  <button type="button" id="menu-toggle" aria-controls="menu-oficina" aria-expanded="false">Menu <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Menu"></use></svg></button>
+  <nav id="menu-oficina" aria-label="Navegação principal"><div class="nav-group"><p>Operação</p>
+      <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#LayoutDashboard"></use></svg>Visão geral</a>
+      <a href="/manutencoes.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Wrench"></use></svg>Manutenções</a>
+      <a href="/historico.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#History"></use></svg>Histórico</a>
+      <a href="/previsoes.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#CalendarClock"></use></svg>Previsões</a>
+      <a href="/notificacoes.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Bell"></use></svg>Notificações</a></div>
+    <div class="nav-group"><p>Cadastros</p>
+      <a href="/clientes.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Users"></use></svg>Clientes</a>
+      <a href="/carros.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#CarFront"></use></svg>Veículos</a>
+      <a href="/servicos.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Settings2"></use></svg>Serviços</a>
+      <a href="/pecas.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Package"></use></svg>Peças</a>
+      <a href="/fornecedores.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Truck"></use></svg>Fornecedores</a></div></nav></header>
+  <div class="toolbar"><span>Oficina <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#ChevronRight"></use></svg> <strong>Previsões</strong></span><span><time id="hoje"></time><a href="/notificacoes.html" aria-label="Abrir notificações"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#Bell"></use></svg></a></span></div>
     <main id="principal">
 
         <p class="pagina-legenda">GESTÃO DA OFICINA</p>
@@ -119,11 +84,10 @@
                 </table>
             </div>
         </section>
-        <dialog id="modalPrevisao" aria-labelledby="tituloPrevisao"><button type="button" class="fechar-modal"
-                data-fechar="modalPrevisao" aria-label="Fechar detalhes">×</button>
-            <h2 id="tituloPrevisao">Detalhes do cálculo</h2>
-            <div id="detalhesPrevisao"></div><button type="button" data-fechar="modalPrevisao">Fechar</button>
-        </dialog>
+        <dialog id="modalPrevisao" aria-labelledby="tituloPrevisao"><header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#CalendarClock"></use></svg></span><h2 id="tituloPrevisao" tabindex="-1">Detalhes do cálculo</h2>
+            <button type="button" class="fechar-modal" data-fechar="modalPrevisao" aria-label="Fechar detalhes">×</button>
+            </header><div class="modal-body"><div id="detalhesPrevisao"></div></div><div class="modal-foot"><div class="modal-actions"><button type="button" data-fechar="modalPrevisao">Fechar</button>
+        </div></div></dialog>
     </main>
 </body>
 

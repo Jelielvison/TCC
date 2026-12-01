@@ -6,13 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Veículos | Oficina</title>
   <link rel="stylesheet" href="/css/dashboard.css">
-  <script src="/js/modais.js" defer></script>
+  <script src="/js/modais.js?v=2" defer></script>
   <script src="/js/carros.js" defer></script>
   <script src="/js/quilometragem.js" defer></script>
   <link rel="stylesheet" href="/css/navbar.css?v=20261128">
   <link rel="stylesheet" href="/css/interface.css?v=20261128">
 <link rel="stylesheet" href="/css/oficina.css">
   <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
@@ -72,28 +73,28 @@
       </div>
     </section>
     <dialog id="modalCadastro" aria-labelledby="tituloFormulario">
-      <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
-      <h2 id="tituloFormulario">Cadastrar veículo</h2>
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#CarFront"></use></svg></span><h2 id="tituloFormulario" tabindex="-1">Cadastrar veículo</h2>
 
-      <form id="formCarro">
-        <label for="Cliente_idCliente">Cliente responsável</label>
+      <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
+      </header><form id="formCarro">
+        <div class="modal-body modal-grid"><div class="modal-field wide"><label for="Cliente_idCliente">Cliente responsável</label>
         <select id="Cliente_idCliente" name="Cliente_idCliente" required>
           <option value="">Carregando clientes...</option>
         </select>
 
-        <label for="marca">Marca</label>
+        </div><div class="modal-field"><label for="marca">Marca</label>
         <input id="marca" name="marca" maxlength="20" required>
 
-        <label for="modelo">Modelo</label>
+        </div><div class="modal-field"><label for="modelo">Modelo</label>
         <input id="modelo" name="modelo" maxlength="70" required>
 
-        <label for="ano">Ano</label>
+        </div><div class="modal-field"><label for="ano">Ano</label>
         <input id="ano" name="ano" type="number" min="1900" step="1" required>
 
-        <label for="placa">Placa</label>
+        </div><div class="modal-field"><label for="placa">Placa</label>
         <input id="placa" name="placa" maxlength="8" placeholder="ABC1234 ou ABC1D23" required>
 
-        <label for="combustivel">Combustível</label>
+        </div><div class="modal-field"><label for="combustivel">Combustível</label>
         <select id="combustivel" name="combustivel" required>
           <option value="">Selecione</option>
           <option value="Gasolina">Gasolina</option>
@@ -106,10 +107,10 @@
           <option value="Outro">Outro</option>
         </select>
 
-        <label for="quilometragem">Quilometragem atual</label>
+        </div><div class="modal-field"><label for="quilometragem">Quilometragem atual</label>
         <input id="quilometragem" name="quilometragem" type="number" min="0" max="2147483647" step="1" required>
 
-        <label for="tipoTrajeto">Tipo de uso predominante</label>
+        </div><div class="modal-field"><label for="tipoTrajeto">Tipo de uso predominante</label>
         <select id="tipoTrajeto" name="tipoTrajeto" required>
           <option value="">Selecione</option>
           <option value="urbano">Cidade</option>
@@ -117,48 +118,39 @@
           <option value="rural">Rural / estrada de chão</option>
         </select>
 
-        <label for="frequenciaUsoDiasSemana">
+        </div><div class="modal-field"><label for="frequenciaUsoDiasSemana">
           Frequência de uso — dias por semana
         </label>
-        <input id="frequenciaUsoDiasSemana" name="frequenciaUsoDiasSemana" type="number" min="0" max="7" step="1"
-          required>
+        <input id="frequenciaUsoDiasSemana" name="frequenciaUsoDiasSemana" type="number" min="0" max="7" step="1" required>
 
-        <label for="mediaKmMensal">Média de quilômetros por mês</label>
+        </div><div class="modal-field"><label for="mediaKmMensal">Média de quilômetros por mês</label>
         <input id="mediaKmMensal" name="mediaKmMensal" type="number" min="0" max="2147483647" step="1" required>
 
-        <div class="acoes">
-          <button id="salvar" type="submit" disabled>Cadastrar</button>
+        </div></div><div class="modal-foot"><p id="mensagem" role="status" aria-live="polite"></p>
+    <div class="modal-actions"><button id="salvar" type="submit" disabled>Cadastrar</button>
           <button id="cancelar" type="button" hidden>
             Cancelar edição
           </button>
-        </div>
-      </form>
+        </div></div></form>
 
-      <p id="mensagem" role="status" aria-live="polite"></p>
-    </dialog>
+      </dialog>
     <dialog id="modalDetalhesCarro" aria-labelledby="tituloDetalhesCarro">
-      <button type="button" class="fechar-modal" data-fechar="modalDetalhesCarro"
-        aria-label="Fechar detalhes">×</button>
-      <h2 id="tituloDetalhesCarro">Informações do veículo</h2>
-      <div id="conteudoDetalhesCarro" role="status" aria-live="polite"></div>
-      <button type="button" data-fechar="modalDetalhesCarro">Fechar</button>
-    </dialog>
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#CarFront"></use></svg></span><h2 id="tituloDetalhesCarro" tabindex="-1">Informações do veículo</h2>
+      <button type="button" class="fechar-modal" data-fechar="modalDetalhesCarro" aria-label="Fechar detalhes">×</button>
+      </header><div class="modal-body"><div id="conteudoDetalhesCarro" role="status" aria-live="polite"></div>
+      </div><div class="modal-foot"><div class="modal-actions"><button type="button" data-fechar="modalDetalhesCarro">Fechar</button>
+    </div></div></dialog>
     <dialog id="modalQuilometragem" aria-labelledby="tituloQuilometragem">
-      <button type="button" class="fechar-modal" data-fechar="modalQuilometragem"
-        aria-label="Fechar quilometragem">×</button>
-      <h2 id="tituloQuilometragem">Atualizar quilometragem</h2>
-      <p id="veiculoQuilometragem"></p>
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#CarFront"></use></svg></span><h2 id="tituloQuilometragem" tabindex="-1">Atualizar quilometragem</h2>
+      <button type="button" class="fechar-modal" data-fechar="modalQuilometragem" aria-label="Fechar quilometragem">×</button>
+      </header><form id="formQuilometragem" class="formulario">
+        <div class="modal-body modal-grid"><p id="veiculoQuilometragem"></p>
       <p id="ultimaQuilometragem"></p>
-      <form id="formQuilometragem" class="formulario">
-        <label for="novaQuilometragem">Quilometragem atual (km)</label>
+      <div class="modal-field"><label for="novaQuilometragem">Quilometragem atual (km)</label>
         <input id="novaQuilometragem" type="number" min="0" max="2147483647" step="1" required>
-        <label for="dataLeitura">Data e hora da leitura</label>
+        </div><div class="modal-field"><label for="dataLeitura">Data e hora da leitura</label>
         <input id="dataLeitura" type="datetime-local" required>
-        <div class="acoes"><button type="submit">Salvar leitura</button><button type="button"
-            data-fechar="modalQuilometragem">Cancelar</button></div>
-      </form>
-      <p id="mensagemQuilometragem" role="status" aria-live="polite"></p>
-      <h3>Histórico de quilometragem</h3>
+        </div><h3>Histórico de quilometragem</h3>
       <div class="tabela-container">
         <table>
           <thead>
@@ -170,7 +162,9 @@
           <tbody id="historicoQuilometragem"></tbody>
         </table>
       </div>
-    </dialog>
+    </div><div class="modal-foot"><p id="mensagemQuilometragem" role="status" aria-live="polite"></p>
+      <div class="modal-actions"><button type="submit">Salvar leitura</button><button type="button" data-fechar="modalQuilometragem">Cancelar</button></div></div></form>
+      </dialog>
   </main>
 </body>
 

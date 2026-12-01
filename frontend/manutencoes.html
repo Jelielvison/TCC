@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manutenções | Oficina</title>
   <link rel="stylesheet" href="/css/dashboard.css">
-  <script src="/js/modais.js" defer></script>
+  <script src="/js/modais.js?v=2" defer></script>
   <script src="/js/manutencoes.js?v=descricao-20261128" defer></script>
   <style>
     fieldset {
@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="/css/interface.css?v=20261128">
 <link rel="stylesheet" href="/css/oficina.css">
   <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
@@ -98,78 +99,71 @@
       </div>
     </section>
 
-    <dialog id="painelConclusao" aria-labelledby="tituloConclusao">
-      <button type="button" class="fechar-modal" data-fechar="painelConclusao"
-        aria-label="Fechar finalização">×</button>
-      <h2 id="tituloConclusao">Finalizar manutenção <span id="idConclusao"></span></h2>
+    <dialog id="painelConclusao" aria-labelledby="tituloConclusao" class="modal-compact">
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#Wrench"></use></svg></span><h2 id="tituloConclusao" tabindex="-1">Finalizar manutenção <span id="idConclusao"></span></h2>
 
-      <form id="formConclusao" class="formulario">
-        <label for="dataConclusao">Data real de conclusão</label>
+      <button type="button" class="fechar-modal" data-fechar="painelConclusao" aria-label="Fechar finalização">×</button>
+      </header><form id="formConclusao" class="formulario">
+        <div class="modal-body modal-grid"><div class="modal-field"><label for="dataConclusao">Data real de conclusão</label>
         <input id="dataConclusao" type="date" required>
 
-        <label for="kmConclusao">Quilometragem na conclusão</label>
+        </div><div class="modal-field"><label for="kmConclusao">Quilometragem na conclusão</label>
         <input id="kmConclusao" type="number" min="0" max="2147483647" step="1" required>
 
-        <label for="tempoMinutos">Duração do trabalho — minutos</label>
+        </div><div class="modal-field"><label for="tempoMinutos">Duração do trabalho — minutos</label>
         <input id="tempoMinutos" type="number" min="0" max="2147483647" step="1" required>
 
-        <div class="acoes">
-          <button type="submit">Confirmar finalização</button>
+        </div></div><div class="modal-foot"><p id="mensagemConclusao" role="status" aria-live="polite"></p>
+    <div class="modal-actions"><button type="submit">Confirmar finalização</button>
           <button id="cancelarConclusao" type="button">Cancelar</button>
-        </div>
-      </form>
+        </div></div></form>
 
-      <p id="mensagemConclusao" role="status" aria-live="polite"></p>
-    </dialog>
+      </dialog>
     <dialog id="modalCadastro" aria-labelledby="tituloCadastro">
-      <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
-      <h2 id="tituloCadastro">Registrar trabalho</h2>
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#Wrench"></use></svg></span><h2 id="tituloCadastro" tabindex="-1">Registrar trabalho</h2>
 
-      <form id="formManutencao" class="formulario">
-        <label for="idCarro">Veículo</label>
+      <button type="button" class="fechar-modal" data-fechar="modalCadastro" aria-label="Fechar formulário">×</button>
+      </header><form id="formManutencao" class="formulario">
+        <div class="modal-body modal-grid"><div class="modal-field wide"><label for="idCarro">Veículo</label>
         <select id="idCarro" required>
           <option value="">Carregando...</option>
         </select>
 
-        <label for="dataManutencao">Data prevista</label>
+        </div><div class="modal-field"><label for="dataManutencao">Data prevista</label>
         <input id="dataManutencao" type="date" required>
 
-        <label for="kmAtual">Quilometragem informada</label>
+        </div><div class="modal-field"><label for="kmAtual">Quilometragem informada</label>
         <input id="kmAtual" type="number" min="0" max="2147483647" step="1" required>
 
-        <label for="observacoes">Observações</label>
+        </div><div class="modal-field wide"><label for="observacoes">Observações</label>
         <textarea id="observacoes" maxlength="5000" rows="3"></textarea>
 
-        <h3>Serviços</h3>
+        </div><h3>Serviços</h3>
 
-        <label for="idServico">Tipo de serviço</label>
+        <div class="modal-field wide"><label for="idServico">Tipo de serviço</label>
         <select id="idServico">
           <option value="">Carregando...</option>
         </select>
 
-        <label for="valorMaoObra">Mão de obra — R$</label>
+        </div><div class="modal-field"><label for="valorMaoObra">Mão de obra — R$</label>
         <input id="valorMaoObra" type="number" min="0" max="99999999.99" step="0.01">
 
-        <fieldset>
+        </div><fieldset>
           <legend>Peças deste serviço</legend>
           <p>Selecione o serviço e adicione suas peças. Informe fornecedor e valores unitários neste atendimento.
             Serviços sem peças também são permitidos.</p>
-          <label for="idPeca">Peça</label><select id="idPeca">
+          <div class="modal-field"><label for="idPeca">Peça</label><select id="idPeca">
             <option value="">Selecione uma peça</option>
           </select>
-          <label for="fornecedorPeca">Fornecedor</label><select id="fornecedorPeca">
+          </div><div class="modal-field"><label for="fornecedorPeca">Fornecedor</label><select id="fornecedorPeca">
             <option value="">Não informado</option>
           </select>
-          <label for="descricaoPeca">Descrição da peça neste atendimento (opcional)</label>
-          <textarea id="descricaoPeca" maxlength="1000" rows="3"
-            placeholder="Ex.: marca, código, especificação ou observação sobre a peça utilizada"></textarea>
-          <label for="quantidadePeca">Quantidade (unidades ou litros)</label><input id="quantidadePeca" type="number"
-            min="0.001" max="9999999.999" step="0.001">
-          <label for="custoUnitarioPeca">Custo unitário para a oficina — R$</label><input id="custoUnitarioPeca"
-            type="number" min="0" max="99999999.99" step="0.01">
-          <label for="valorUnitarioPeca">Preço unitário cobrado do cliente — R$</label><input id="valorUnitarioPeca"
-            type="number" min="0" max="99999999.99" step="0.01">
-          <button type="button" id="adicionarPeca">Adicionar peça ao serviço</button>
+          </div><div class="modal-field wide"><label for="descricaoPeca">Descrição da peça neste atendimento (opcional)</label>
+          <textarea id="descricaoPeca" maxlength="1000" rows="3" placeholder="Ex.: marca, código, especificação ou observação sobre a peça utilizada"></textarea>
+          </div><div class="modal-field"><label for="quantidadePeca">Quantidade (unidades ou litros)</label><input id="quantidadePeca" type="number" min="0.001" max="9999999.999" step="0.001">
+          </div><div class="modal-field"><label for="custoUnitarioPeca">Custo unitário para a oficina — R$</label><input id="custoUnitarioPeca" type="number" min="0" max="99999999.99" step="0.01">
+          </div><div class="modal-field"><label for="valorUnitarioPeca">Preço unitário cobrado do cliente — R$</label><input id="valorUnitarioPeca" type="number" min="0" max="99999999.99" step="0.01">
+          </div><button type="button" id="adicionarPeca">Adicionar peça ao serviço</button>
           <ul id="pecasDoServico"></ul>
         </fieldset>
         <button id="adicionarServico" type="button" disabled>
@@ -180,20 +174,19 @@
         <ul id="servicosSelecionados"></ul>
         <p id="total">Total de mão de obra: R$ 0,00</p>
 
-        <button id="salvar" type="submit" disabled>
+        </div><div class="modal-foot"><p id="mensagem" role="status" aria-live="polite"></p>
+    <div class="modal-actions"><button id="salvar" type="submit" disabled>
           Registrar manutenção
         </button>
-      </form>
+      </div></div></form>
 
-      <p id="mensagem" role="status" aria-live="polite"></p>
-    </dialog>
+      </dialog>
     <dialog id="modalDetalhesManutencao" aria-labelledby="tituloDetalhesManutencao">
-      <button type="button" class="fechar-modal" data-fechar="modalDetalhesManutencao"
-        aria-label="Fechar detalhes">×</button>
-      <h2 id="tituloDetalhesManutencao">Detalhes da manutenção</h2>
-      <div id="conteudoDetalhesManutencao" role="status" aria-live="polite"></div>
-      <button type="button" data-fechar="modalDetalhesManutencao">Fechar</button>
-    </dialog>
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#Wrench"></use></svg></span><h2 id="tituloDetalhesManutencao" tabindex="-1">Detalhes da manutenção</h2>
+      <button type="button" class="fechar-modal" data-fechar="modalDetalhesManutencao" aria-label="Fechar detalhes">×</button>
+      </header><div class="modal-body"><div id="conteudoDetalhesManutencao" role="status" aria-live="polite"></div>
+      </div><div class="modal-foot"><div class="modal-actions"><button type="button" data-fechar="modalDetalhesManutencao">Fechar</button>
+    </div></div></dialog>
   </main>
 </body>
 

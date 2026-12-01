@@ -6,13 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Histórico | Oficina</title>
   <link rel="stylesheet" href="/css/dashboard.css">
-  <script src="/js/modais.js" defer></script>
+  <script src="/js/modais.js?v=2" defer></script>
   <script src="/js/relatorioManutencao.js?v=20261129" defer></script>
   <script src="/js/historico.js?v=pdf-20261129" defer></script>
   <link rel="stylesheet" href="/css/navbar.css?v=20261128">
   <link rel="stylesheet" href="/css/interface.css?v=20261128">
 <link rel="stylesheet" href="/css/oficina.css">
   <script src="/js/navegacao.js" defer></script>
+  <link rel="stylesheet" href="/css/popups-informacoes.css?v=2">
 </head>
 
 <body class="pagina-interna">
@@ -79,11 +80,11 @@
     </section>
 
     <dialog id="detalhes" aria-labelledby="tituloDetalhes">
+      <header class="modal-head"><span class="modal-icon" aria-hidden="true"><svg class="icon"><use href="/assets/icons.svg#History"></use></svg></span><h2 id="tituloDetalhes" tabindex="-1">Detalhes do atendimento</h2>
       <button type="button" class="fechar-modal" data-fechar="detalhes" aria-label="Fechar detalhes">×</button>
-      <h2 id="tituloDetalhes">Detalhes do atendimento</h2>
-      <div id="conteudoDetalhes" role="status" aria-live="polite"></div>
-      <button type="button" data-fechar="detalhes">Fechar</button>
-    </dialog>
+      </header><div class="modal-body"><div id="conteudoDetalhes" role="status" aria-live="polite"></div>
+      </div><div class="modal-foot"><div class="modal-actions"><button type="button" data-fechar="detalhes">Fechar</button>
+    </div></div></dialog>
   </main>
 </body>
 
